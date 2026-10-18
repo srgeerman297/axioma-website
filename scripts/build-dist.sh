@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Assemble the static site into dist/ (only publishable files).
+#   BASE_REF=<git ref>  take the existing site pages from that commit instead of the
+#                       working tree (e.g. the commit currently live in production),
+#                       then add the masterclass on top.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+rm -rf dist && mkdir -p dist
+
+if [[ -n "${BASE_REF:-}" ]]; then
+  git archive "$BASE_REF" -- '*.html' _redirects robots.txt sitemap.xml assets | tar -x -C dist
+  # Masterclass sitemap entry on top of the base sitemap.
+  grep -q 'ai-compliance-masterclass-2026' dist/sitemap.xml || sed -i '' \
+    's|</urlset>|  <url><loc>https://axioma-corp.com/ai-compliance-masterclass-2026/</loc><priority>0.9</priority></url>\n</urlset>|' dist/sitemap.xml
+  cp _headers dist/
+  cp assets/axioma-wordmark.png assets/og-aic26.png dist/assets/
+else
+  cp -- *.html _headers _redirects robots.txt sitemap.xml dist/
+  cp -R assets dist/
+fi
+
+cp -R ai-compliance-masterclass-2026 masterclass-admin dist/
+echo "dist/ ready${BASE_REF:+ (base $BASE_REF)}: $(find dist -type f | wc -l | tr -d ' ') files"

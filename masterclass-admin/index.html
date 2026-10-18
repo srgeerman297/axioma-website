@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Masterclass Registrations – AXIOMA back office</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root { --bg:#06070A; --s:#0D1017; --ink:#EDEEF0; --m:#A7ACB5; --d:#8B93A0; --line:rgba(255,255,255,.14); --blue:#4D8BFF; --warn:#F5C76A; --ok:#7FE0B0; --err:#FF8A8A; }
+  * { box-sizing:border-box; margin:0; padding:0; } [hidden] { display:none !important; }
+  label.inline { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.5 Archivo, system-ui, sans-serif; padding:24px 16px 64px; }
+  h1 { font-size:22px; font-weight:600; margin-bottom:4px; } .sub { color:var(--d); font:11px "JetBrains Mono",monospace; letter-spacing:.12em; margin-bottom:20px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+  input, select, button { font:inherit; color:var(--ink); background:var(--s); border:1px solid var(--line); min-height:38px; padding:6px 10px; }
+  button { cursor:pointer; font:11px "JetBrains Mono",monospace; letter-spacing:.1em; } button:hover { border-color:var(--ink); }
+  button.primary { background:var(--ink); color:var(--bg); }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .stat { border:1px solid var(--line); padding:10px 14px; min-width:150px; } .stat b { display:block; font-size:20px; } .stat span { color:var(--d); font:10px "JetBrains Mono",monospace; letter-spacing:.12em; }
+  .wrap { overflow-x:auto; border:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; min-width:1100px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:10px "JetBrains Mono",monospace; letter-spacing:.12em; color:var(--d); position:sticky; top:0; background:var(--bg); }
+  td.mono { font-family:"JetBrains Mono",monospace; font-size:12px; }
+  .pill { display:inline-block; padding:2px 8px; font:10px "JetBrains Mono",monospace; letter-spacing:.08em; border:1px solid var(--line); }
+  .s-paid_confirmed { color:var(--ok); border-color:var(--ok); } .s-payment_pending { color:var(--warn); border-color:var(--warn); }
+  .s-cancelled, .s-refunded { color:var(--err); border-color:var(--err); } .s-waitlisted { color:var(--blue); border-color:var(--blue); }
+  .test { color:var(--warn); font:10px "JetBrains Mono",monospace; }
+  .acts { display:flex; flex-wrap:wrap; gap:4px; } .acts button { min-height:30px; padding:4px 8px; font-size:10px; }
+  #msg { margin:10px 0; min-height:20px; font-size:13px; } #msg.e { color:var(--err); } #msg.o { color:var(--ok); }
+  dialog { background:var(--s); color:var(--ink); border:1px solid var(--line); padding:20px; max-width:560px; width:92vw; }
+  dialog::backdrop { background:rgba(0,0,0,.7); }
+  dialog label { display:grid; gap:4px; margin:10px 0; font-size:13px; color:var(--m); }
+  pre { white-space:pre-wrap; font:12px "JetBrains Mono",monospace; color:var(--m); max-height:50vh; overflow:auto; }
+</style>
+</head>
+<body>
+<h1>AI in Compliance — registrations</h1>
+<p class="sub">AXIOMA BACK OFFICE · CONFIDENTIAL · DO NOT SHARE EXPORTS</p>
+
+<form id="login" class="bar" autocomplete="off">
+  <label for="token" class="sub" style="margin:0">ADMIN TOKEN</label>
+  <input id="token" type="password" required size="40" autocomplete="off">
+  <button class="primary" type="submit">UNLOCK</button>
+</form>
+
+<section id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <form id="filters" class="bar">
+    <input id="q" type="search" placeholder="Search name, email, ref, org, invoice" size="34" aria-label="Search">
+    <select id="status" aria-label="Status filter">
+      <option value="">All statuses</option><option>payment_pending</option><option>paid_confirmed</option><option>waitlisted</option><option>cancelled</option><option>refunded</option>
+    </select>
+    <label class="sub inline" style="margin:0" for="incTest"><input id="incTest" type="checkbox" style="min-height:0">INCLUDE TEST</label>
+    <button type="submit">SEARCH</button>
+    <button type="button" id="export">EXPORT CSV</button>
+    <button type="button" id="lock">LOCK</button>
+  </form>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div class="wrap"><table>
+    <thead><tr><th>REF / CREATED</th><th>STATUS</th><th>NAME / EMAIL</th><th>ORG</th><th>SEATS</th><th>FEE (AWG)</th><th>INVOICE / PAID</th><th>OPT-INS</th><th>EMAIL</th><th>ACTIONS</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"><h2 id="dlgTitle" style="font-size:17px"></h2><div id="dlgBody"></div>
+  <div class="bar" style="margin-top:14px"><button value="cancel" type="submit">CLOSE</button><button class="primary" id="dlgOk" value="ok" type="submit">SAVE</button></div></form></dialog>
+
+<script>
+(() => {
+  const API = '/api/masterclass/admin';
+  const $ = (s) => document.querySelector(s);
+  let token = '';
+  try { token = sessionStorage.getItem('aic26_admin') || ''; } catch {}
+
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
+  const say = (t, cls = '') => { const m = $('#msg'); m.textContent = t; m.className = cls; };
+
+  async function api(path, opts = {}) {
+    const res = await fetch(`${API}/${path}`, { ...opts, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', ...(opts.headers || {}) } });
+    if (res.status === 401) { lock(); throw new Error('Token rejected.'); }
+    return res;
+  }
+
+  function lock() { token = ''; try { sessionStorage.removeItem('aic26_admin'); } catch {} $('#app').hidden = true; $('#login').hidden = false; }
+
+  async function loadStats() {
+    const d = await (await api(`summary${$('#incTest').checked ? '?include_test=1' : ''}`)).json();
+    const s = $('#stats'); s.replaceChildren();
+    for (const r of d.byStatus) s.append(el('div', { className: 'stat' }, el('span', { textContent: r.status.toUpperCase() }), el('b', { textContent: `${r.registrations} reg · ${r.seats} seats` })));
+    s.append(el('div', { className: 'stat' }, el('span', { textContent: 'EARLY-BIRD PAID SEATS' }), el('b', { textContent: `${d.paidEarlyBirdSeats} / ${d.earlyBirdLimit}` })));
+    s.append(el('div', { className: 'stat' }, el('span', { textContent: 'PAID SEATS / CAPACITY' }), el('b', { textContent: `${d.paidSeats} / ${d.capacity}` })));
+  }
+
+  function actionBtn(label, fn) { return el('button', { type: 'button', textContent: label, onclick: fn }); }
+
+  async function post(id, action, body = {}) {
+    const res = await api(`registrations/${encodeURIComponent(id)}/${action}`, { method: 'POST', body: JSON.stringify(body) });
+    const d = await res.json();
+    if (!res.ok || d.ok === false) say(d.error || `Action failed (${d.email_status || res.status}).`, 'e');
+    else say(`${action} OK for ${id}${d.warnings?.length ? ' — ' + d.warnings.join(' ') : ''}`, 'o');
+    await refresh(false);
+  }
+
+  function dialog(title, fields, onOk) {
+    $('#dlgTitle').textContent = title;
+    const body = $('#dlgBody'); body.replaceChildren();
+    for (const f of fields) body.append(f.node || el('label', {}, f.label, el('input', { name: f.name, type: f.type || 'text', value: f.value || '', required: !!f.required, ...(f.type === 'number' ? { step: '0.01', min: '0' } : {}) })));
+    $('#dlgOk').hidden = !onOk;
+    const dlg = $('#dlg');
+    dlg.onclose = () => { if (dlg.returnValue === 'ok' && onOk) onOk(Object.fromEntries(new FormData($('#dlgForm')))); };
+    dlg.showModal();
+  }
+
+  function recordPayment(r) {
+    const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    dialog(`Record payment — ${r.registration_id}`, [
+      { label: 'Payment received (date & time, Aruba)', name: 'payment_received_at', type: 'datetime-local', value: local, required: true },
+      { label: 'Invoice reference', name: 'invoice_reference', value: r.invoice_reference || '' },
+      { label: `Amount received (AWG, incl. taxes) — quoted ${(r.quoted_total * 1.07).toFixed(2)}`, name: 'amount_received', type: 'number', value: (r.quoted_total * 1.07).toFixed(2) },
+      { node: el('p', { className: 'sub', textContent: 'The server decides the final rate: early bird (AWG 275) only if registered and paid by 6 Nov and within the first 15 paid seats; otherwise AWG 375. Amounts exclude 7% BBO/BAZV/BAVP.' }) },
+    ], (v) => post(r.registration_id, 'payment', { ...v, payment_received_at: new Date(v.payment_received_at).toISOString() }));
+  }
+
+  function setStatus(r) {
+    const sel = el('select', { name: 'status' }, ...['payment_pending', 'waitlisted', 'cancelled', 'refunded'].map((s) => el('option', { value: s, textContent: s, selected: s === r.registration_status })));
+    dialog(`Change status — ${r.registration_id}`, [{ node: el('label', {}, 'New status', sel) }, { label: 'Note (reason)', name: 'note' }], (v) => post(r.registration_id, 'status', v));
+  }
+
+  async function viewAudit(r) {
+    const d = await (await api(`registrations/${encodeURIComponent(r.registration_id)}`)).json();
+    const reg = d.registration;
+    const lines = [
+      `Phone: ${reg.phone || '—'}   Job: ${reg.job_title || '—'}   Category: ${reg.participant_category || '—'}`,
+      `Additional participants: ${reg.participant_names || '—'}`,
+      `Topics: ${reg.topic_interest || '—'}`,
+      `Invoice to: ${reg.billing_required ? `${reg.billing_name} <${reg.invoice_email || reg.email}>  ${reg.billing_address || ''}  Tax: ${reg.tax_id || '—'}` : 'Registrant'}`,
+      `Access/dietary: ${reg.access_request || '—'}`,
+      `Source: ${reg.source_campaign || '—'}   Consent: ${reg.consent_timestamp} (${reg.privacy_notice_version})`,
+      `Notes:\n${reg.notes || '—'}`, '', 'AUDIT TRAIL',
+      ...d.audit.map((a) => `${a.at}  ${a.actor.padEnd(6)}  ${a.action}  ${a.detail || ''}`),
+    ];
+    dialog(`${reg.registration_id} — ${reg.full_name}`, [{ node: el('pre', { textContent: lines.join('\n') }) }], null);
+  }
+
+  function row(r) {
+    const acts = el('div', { className: 'acts' },
+      actionBtn('DETAILS', () => viewAudit(r)),
+      r.registration_status !== 'paid_confirmed' && !['cancelled', 'refunded'].includes(r.registration_status) ? actionBtn('RECORD PAYMENT', () => recordPayment(r)) : null,
+      actionBtn('STATUS', () => setStatus(r)),
+      actionBtn('INVOICE REF', () => dialog(`Invoice reference — ${r.registration_id}`, [{ label: 'Invoice reference', name: 'invoice_reference', value: r.invoice_reference || '', required: true }], (v) => post(r.registration_id, 'invoice', v))),
+      actionBtn('NOTE', () => dialog(`Add note — ${r.registration_id}`, [{ label: 'Note', name: 'note', required: true }], (v) => post(r.registration_id, 'note', v))),
+      r.registration_status === 'paid_confirmed' ? actionBtn(r.confirmation_sent_at ? 'RESEND CONFIRMATION' : 'SEND CONFIRMATION', () => confirm(`Send paid-seat confirmation to ${r.email}?`) && post(r.registration_id, 'send-confirmation')) : null,
+      r.shufti_opt_in && !r.shufti_followup_sent_at ? actionBtn('SEND CONSULT FOLLOW-UP', () => confirm(`Send consultation follow-up to ${r.email}? (registrant opted in)`) && post(r.registration_id, 'send-shufti-followup')) : null,
+      r.is_test ? actionBtn('DELETE TEST', async () => { if (!confirm(`Delete TEST record ${r.registration_id}?`)) return; await api(`registrations/${encodeURIComponent(r.registration_id)}`, { method: 'DELETE' }); say(`Deleted ${r.registration_id}`, 'o'); refresh(false); }) : null,
+    );
+    return el('tr', {},
+      el('td', { className: 'mono' }, r.registration_id, el('br'), new Date(r.created_at).toLocaleString('en-GB', { timeZone: 'America/Aruba' }), r.is_test ? el('div', { className: 'test', textContent: 'TEST RECORD' }) : null),
+      el('td', {}, el('span', { className: `pill s-${r.registration_status}`, textContent: r.registration_status })),
+      el('td', {}, r.full_name, el('br'), el('span', { className: 'sub', textContent: r.email })),
+      el('td', { textContent: r.organization || '—' }),
+      el('td', { className: 'mono', textContent: String(r.attendee_count) }),
+      el('td', { className: 'mono', textContent: `${r.quoted_total} (${r.applied_rate} ea · ${r.discount_reason})` }),
+      el('td', { className: 'mono' }, r.invoice_reference || '—', el('br'), r.payment_received_at ? new Date(r.payment_received_at).toLocaleDateString('en-GB', { timeZone: 'America/Aruba' }) : 'unpaid'),
+      el('td', { className: 'mono', textContent: `Consult ${r.shufti_opt_in ? 'Y' : 'N'} · Mktg ${r.marketing_opt_in ? 'Y' : 'N'}` }),
+      el('td', { className: 'mono', textContent: `ack ${r.ack_email_status || '—'}${r.confirmation_sent_at ? ' · conf sent' : ''}` }),
+      el('td', {}, acts),
+    );
+  }
+
+  async function refresh(clear = true) {
+    if (clear) say('Loading…');
+    const p = new URLSearchParams({ q: $('#q').value, status: $('#status').value });
+    if ($('#incTest').checked) p.set('include_test', '1');
+    const d = await (await api(`registrations?${p}`)).json();
+    $('#rows').replaceChildren(...d.registrations.map(row));
+    await loadStats();
+    if (clear) say(`${d.count} registration(s).`);
+  }
+
+  async function exportCsv() {
+    const p = new URLSearchParams({ status: $('#status').value });
+    if ($('#incTest').checked) p.set('include_test', '1');
+    const res = await api(`export.csv?${p}`);
+    const blob = await res.blob();
+    const a = el('a', { href: URL.createObjectURL(blob), download: (res.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'registrations.csv' });
+    document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  }
+
+  $('#login').addEventListener('submit', async (e) => {
+    e.preventDefault(); token = $('#token').value.trim();
+    try { await refresh(); try { sessionStorage.setItem('aic26_admin', token); } catch {} $('#login').hidden = true; $('#app').hidden = false; $('#token').value = ''; }
+    catch (err) { say(err.message, 'e'); $('#app').hidden = false; }
+  });
+  $('#filters').addEventListener('submit', (e) => { e.preventDefault(); refresh().catch((err) => say(err.message, 'e')); });
+  $('#export').addEventListener('click', () => exportCsv().catch((err) => say(err.message, 'e')));
+  $('#lock').addEventListener('click', lock);
+  if (token) refresh().then(() => { $('#login').hidden = true; $('#app').hidden = false; }).catch(() => lock());
+})();
+</script>
+</body>
+</html>
