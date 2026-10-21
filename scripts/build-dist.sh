@@ -26,4 +26,5 @@ fi
 
 cp -R ai-compliance-masterclass-2026 masterclass-admin press dist/
 node scripts/patch-preloader.mjs dist
+node scripts/patch-footer.mjs dist
 echo "dist/ ready${BASE_REF:+ (base $BASE_REF)}: $(find dist -type f | wc -l | tr -d ' ') files"
