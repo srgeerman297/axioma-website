@@ -13,6 +13,8 @@ if [[ -n "${BASE_REF:-}" ]]; then
   grep -q 'ai-compliance-masterclass-2026' dist/sitemap.xml || sed -i '' \
     's|</urlset>|  <url><loc>https://axioma-corp.com/ai-compliance-masterclass-2026/</loc><priority>0.9</priority></url>\n</urlset>|' dist/sitemap.xml
   cp _headers dist/
+  # Pages deliberately updated beyond the base commit (reviewed, intended for production).
+  for f in ${LIVE_OVERRIDES:-courses.html}; do cp "$f" dist/; done
   cp assets/axioma-wordmark.png assets/og-aic26.png dist/assets/
 else
   cp -- *.html _headers _redirects robots.txt sitemap.xml dist/
