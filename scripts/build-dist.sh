@@ -12,15 +12,18 @@ if [[ -n "${BASE_REF:-}" ]]; then
   # Masterclass sitemap entry on top of the base sitemap.
   grep -q 'ai-compliance-masterclass-2026' dist/sitemap.xml || sed -i '' \
     's|</urlset>|  <url><loc>https://axioma-corp.com/ai-compliance-masterclass-2026/</loc><priority>0.9</priority></url>\n</urlset>|' dist/sitemap.xml
+  grep -q '/press/' dist/sitemap.xml || sed -i '' \
+    's|</urlset>|  <url><loc>https://axioma-corp.com/press/</loc><priority>0.5</priority></url>\n</urlset>|' dist/sitemap.xml
   cp _headers dist/
   # Pages deliberately updated beyond the base commit (reviewed, intended for production).
   for f in ${LIVE_OVERRIDES:-courses.html}; do cp "$f" dist/; done
   cp assets/axioma-wordmark.png assets/og-aic26.png dist/assets/
+  cp -R assets/press dist/assets/
 else
   cp -- *.html _headers _redirects robots.txt sitemap.xml dist/
   cp -R assets dist/
 fi
 
-cp -R ai-compliance-masterclass-2026 masterclass-admin dist/
+cp -R ai-compliance-masterclass-2026 masterclass-admin press dist/
 node scripts/patch-preloader.mjs dist
 echo "dist/ ready${BASE_REF:+ (base $BASE_REF)}: $(find dist -type f | wc -l | tr -d ' ') files"

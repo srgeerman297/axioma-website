@@ -1,0 +1,77 @@
+/* Press kit — extends the masterclass stylesheet tokens (header, footer, bands, buttons). */
+.press-hero { padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(36px, 5vw, 72px); background: radial-gradient(120% 90% at 0% 0%, var(--blue-deep) 0%, rgba(14, 30, 74, 0) 60%), var(--bg); }
+.press-hero h1 { font-size: clamp(48px, 7vw, 112px); }
+.press-hero .lede { font-size: 18px; max-width: 64ch; margin-top: 20px; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.toc a { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; padding: 10px 14px; border: 1px solid var(--line-2); color: var(--muted); transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--ink); border-color: var(--ink); }
+
+.copy-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
+.copy-card { border: 1px solid var(--line); background: var(--surface); padding: 20px 24px; margin-bottom: 14px; }
+.copy-card header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.copy-card h3, .copy-card h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-2); }
+.copy-card .meta { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.copy-card p { color: var(--muted); }
+.copy-card p + p { margin-top: 12px; }
+.copy-btn { margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; padding: 8px 12px; min-height: 36px; background: transparent; color: var(--ink); border: 1px solid var(--line-2); cursor: pointer; transition: background .2s, border-color .2s; }
+.copy-btn:hover { border-color: var(--ink); }
+.copy-btn.done { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.facts-table { border-top: 1px solid var(--line); max-width: 1040px; }
+.facts-table div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts-table dt { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding-top: 3px; }
+.facts-table dd { font-size: 16px; }
+.facts-table a, .contact-card a { color: var(--blue-2); text-decoration: underline; text-underline-offset: 3px; }
+
+.person { display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding: 32px 0; border-top: 1px solid var(--line); }
+.person figure { margin: 0; }
+.person img { width: 100%; height: auto; border: 1px solid var(--line); }
+.person figcaption { display: grid; gap: 6px; margin-top: 10px; }
+.person h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.person .role { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-2); margin: 6px 0 20px; }
+.dl { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.dl span { color: var(--dim); text-decoration: none; margin-left: 6px; }
+.credit { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+
+.logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.logo-tile { margin: 0; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.logo-tile > img, .logo-tile > div { display: flex; align-items: center; justify-content: center; padding: clamp(24px, 4vw, 48px); min-height: 180px; }
+.logo-tile > img { width: 100%; height: auto; object-fit: contain; }
+.logo-tile.dark > img { background: #06070A; }
+.logo-tile.light > img { background: #FFFFFF; }
+.logo-tile.mark > img { background: #FFFFFF; max-height: 240px; }
+.logo-tile.split > div:first-child { background: #06070A; }
+.logo-tile.split > div:nth-child(2) { background: #FFFFFF; }
+.logo-tile.split img { width: 48%; height: auto; }
+.logo-tile figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--surface); }
+.logo-tile.split { min-height: 0; }
+.logo-tile.split > div { min-height: 90px; padding: 20px; }
+
+.brand-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 40px; }
+.brand-guide h3 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-2); margin: 0 0 14px; }
+.brand-guide h3:not(:first-child) { margin-top: 28px; }
+.brand-guide p { color: var(--muted); }
+.brand-guide b { color: var(--ink); font-weight: 600; }
+.mono-face { font-family: var(--mono); }
+.swatches { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.swatches li { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.swatches i { grid-row: span 2; width: 40px; height: 40px; border: 1px solid var(--line-2); }
+.swatches code { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.rules { list-style: none; }
+.rules li { position: relative; padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.rules li::before { position: absolute; left: 0; top: 10px; font-family: var(--mono); font-size: 13px; }
+.rules .do::before { content: "✓"; color: var(--ok); }
+.rules .dont::before { content: "✕"; color: var(--error); }
+
+.contact-card { border: 1px solid rgba(77, 139, 255, .5); background: rgba(77, 139, 255, .06); padding: clamp(22px, 3vw, 36px); }
+.contact-card .name { font-size: 24px; font-weight: 600; font-stretch: 106%; }
+.contact-card .role { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-2); margin: 4px 0 16px; }
+.contact-card p { margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .copy-grid, .logo-grid, .brand-guide { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person figure { max-width: 320px; }
+  .facts-table div { grid-template-columns: 1fr; gap: 4px; }
+}
+.sw-midnight { background: #06070A; } .sw-blue { background: #4D8BFF; } .sw-signal { background: #78AFFF; } .sw-paper { background: #EDEEF0; }
