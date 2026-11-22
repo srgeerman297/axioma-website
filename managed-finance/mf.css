@@ -1,0 +1,44 @@
+/* Managed Finance service page — extends the masterclass stylesheet tokens (header, footer, bands, buttons, faq, agenda). */
+.mf-hero { padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(40px, 5vw, 80px); background: radial-gradient(120% 90% at 0% 0%, var(--blue-deep) 0%, rgba(14, 30, 74, 0) 60%), var(--bg); }
+.mf-hero h1 { font-size: clamp(44px, 6.4vw, 104px); max-width: 16ch; }
+.mf-hero .sub { max-width: 40ch; margin-top: 22px; }
+.mf-hero .lede { font-size: 18px; max-width: 62ch; margin-top: 18px; }
+.mf-services { margin-top: clamp(32px, 4vw, 56px); padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mf-services i { display: inline-block; width: 22px; height: 1px; background: var(--blue); }
+
+.mf-video { padding: 0 var(--gutter) clamp(48px, 6vw, 96px); }
+.mf-video video { display: block; width: 100%; max-width: 1280px; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
+
+.mf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.mf-grid article { padding: 24px 24px 24px 0; }
+.mf-grid article + article { padding-left: 24px; border-left: 1px solid var(--line); }
+.mf-grid h3 { margin-bottom: 10px; }
+.mf-grid p { color: var(--muted); font-size: 15px; }
+
+.mf-list { list-style: none; border-top: 1px solid var(--line); max-width: 1040px; }
+.mf-list li { display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.mf-list b { font-weight: 600; font-size: 17px; }
+.mf-list span { color: var(--muted); }
+
+.mf-check { background: radial-gradient(100% 120% at 100% 0%, var(--blue-deep) 0%, rgba(14, 30, 74, 0) 55%), var(--bg); }
+.mf-lede { font-size: 18px; max-width: 64ch; margin: -12px 0 32px; }
+.mf-score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mf-score div { border: 1px solid var(--line); background: var(--surface); padding: 20px; }
+.mf-score dt { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--blue-2); margin-bottom: 10px; }
+.mf-score dd { color: var(--muted); font-size: 15px; }
+.mf-score b { display: block; color: var(--ink); font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+
+.mf-book { text-align: left; }
+.mf-contact { margin-top: 28px; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; line-height: 1.9; color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .mf-grid, .mf-score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf-grid article:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .mf-grid article:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .mf-grid, .mf-score, .mf-list li { grid-template-columns: 1fr; }
+  .mf-grid article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .mf-list li { gap: 6px; }
+  .mf-hero .ctas .btn { width: 100%; }
+}
