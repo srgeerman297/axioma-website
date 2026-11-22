@@ -26,6 +26,10 @@ const paymentDeadlineNote = (r) => (r.discount_reason === 'early_bird_provisiona
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const yesNo = (v) => (v ? 'Yes' : 'No');
+const venueCell = {
+  html: `${EVENT.venueLines.map(esc).join('<br>')}<br><a href="${esc(EVENT.directionsUrl)}" style="color:#1E4FD8">Get Directions</a>`,
+};
+const venueText = (label = EVENT.venueLabel) => `Venue: ${label}\nGet Directions: ${EVENT.directionsUrl}`;
 
 export function emailConfigured(env) {
   return Boolean(env.GRAPH_TENANT_ID && env.GRAPH_CLIENT_ID && env.GRAPH_CLIENT_SECRET);
@@ -100,7 +104,7 @@ AXIOMA Corporate Services · Aruba<br>RISK | COMPLIANCE | AUDIT | FINTECH<br>
 
 function rows(pairs) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 16px;font-size:14px">${
-    pairs.map(([k, v]) => `<tr><td style="padding:3px 16px 3px 0;color:#4B5563;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:3px 0"><strong>${esc(v)}</strong></td></tr>`).join('')
+    pairs.map(([k, v]) => `<tr><td style="padding:3px 16px 3px 0;color:#4B5563;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:3px 0"><strong>${v?.html ?? esc(v)}</strong></td></tr>`).join('')
   }</table>`;
 }
 
@@ -132,7 +136,7 @@ export function registrantAcknowledgment(r) {
   const html = shell('Registration received — payment pending', `<p>Dear ${esc(r.full_name)},</p>
 <p>Thank you for registering your interest in AXIOMA's <strong>AI in Compliance</strong> masterclass.</p>
 ${rows([
-    ['Date', EVENT.dateLabel], ['Time', EVENT.timeLabel], ['Venue', 'Aruba — details to follow'],
+    ['Date', EVENT.dateLabel], ['Time', EVENT.timeLabel], ['Venue', venueCell],
     ['Reference', r.registration_id], ['Participants', r.attendee_count],
     ['Quoted participation fee', `${feeLine(r)}${r.attendee_count > 1 ? ` (AWG ${r.applied_rate} each excl. taxes)` : ''}`],
   ])}
@@ -147,7 +151,7 @@ ${rows(paymentPairs(r))}
 
 Date: ${EVENT.dateLabel}
 Time: ${EVENT.timeLabel}
-Venue: Aruba — details to follow
+${venueText()}
 Reference: ${r.registration_id}
 Quoted participation fee: ${feeLine(r)}${r.discount_reason === 'early_bird_provisional' ? `\n${ebNote}` : ''}
 
@@ -171,9 +175,9 @@ export function paidConfirmation(r, venueLabel) {
   const subject = 'Your participation is confirmed — AXIOMA AI in Compliance';
   const html = shell('Your participation is confirmed', `<p>Dear ${esc(r.full_name)},</p>
 <p>Your payment has been received and your participation in AXIOMA's AI in Compliance masterclass is confirmed.</p>
-${rows([['Date', EVENT.dateLabel], ['Time', EVENT.timeLabel], ['Venue', venueLabel || 'Aruba — to be announced'], ['Reference', r.registration_id], ['Participants', r.attendee_count]])}
+${rows([['Date', EVENT.dateLabel], ['Time', EVENT.timeLabel], ['Venue', venueLabel || venueCell], ['Reference', r.registration_id], ['Participants', r.attendee_count]])}
 <p>Further practical event information will follow. We look forward to welcoming you.</p>`);
-  const text = `Your payment has been received and your participation in AXIOMA's AI in Compliance masterclass is confirmed.\n\nDate: ${EVENT.dateLabel}\nTime: ${EVENT.timeLabel}\nVenue: ${venueLabel || 'Aruba — to be announced'}\nReference: ${r.registration_id}\n\nFurther practical event information will follow.\n\nAXIOMA`;
+  const text = `Your payment has been received and your participation in AXIOMA's AI in Compliance masterclass is confirmed.\n\nDate: ${EVENT.dateLabel}\nTime: ${EVENT.timeLabel}\n${venueText(venueLabel || undefined)}\nReference: ${r.registration_id}\n\nFurther practical event information will follow.\n\nAXIOMA`;
   return { subject, html, text };
 }
 
