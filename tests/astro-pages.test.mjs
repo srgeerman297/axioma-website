@@ -12,7 +12,8 @@ const dist = path.join(site, 'dist');
 if (!fs.existsSync(path.join(dist, 'index.html'))) execSync('npx astro build', { cwd: site, stdio: 'ignore' });
 
 const PAGES = ['index', 'about', 'name', 'compliance', 'risk-management', 'audit', 'fintech', 'solutions',
-  'case-studies', 'case-artificial-intelligence', 'courses', 'faq', 'contact', 'privacy-statement'];
+  'case-studies', 'case-artificial-intelligence', 'courses', 'faq', 'contact', 'privacy-statement',
+  'understanding-global-trade-shifts-insights-for-arubas-economy'];
 const read = (f) => fs.readFileSync(path.join(dist, f), 'utf8');
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -68,4 +69,17 @@ test('booking buttons fall back to their old targets until a Bookings link is se
   assert.match(read('index.html'), /<a href="#contact"[^>]*data-booking/);
   assert.match(read('audit.html'), /<a href="mailto:info@axioma-corp\.com"[^>]*data-booking/);
   assert.equal((read('solutions.html').match(/data-booking/g) || []).length, 2);
+});
+
+test('no links to pages that do not exist', () => {
+  for (const p of PAGES) {
+    const html = read(`${p}.html`);
+    assert.doesNotMatch(html, /href="\/cookie-notice\/?"/, p);
+    for (const [, href] of html.matchAll(/href="\/([a-z0-9-]+)"/g)) {
+      const ok = fs.existsSync(path.join(dist, `${href}.html`)) || fs.existsSync(path.join(site, '..', href));
+      assert.ok(ok, `${p}: /${href}`);
+    }
+  }
+  assert.match(read('index.html'), /href="\/understanding-global-trade-shifts-insights-for-arubas-economy"/);
+  assert.doesNotMatch(read('courses.html'), /UPCOMING|REGISTER NOW/);
 });

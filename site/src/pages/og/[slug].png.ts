@@ -16,6 +16,7 @@ const CARDS: Record<string, { kicker: string; headline: string }> = {
   courses: { kicker: 'Courses & training', headline: 'Training in audit, AML/CFT, risk and governance' },
   faq: { kicker: 'FAQ', headline: 'Answers on scope, fees, timelines and how we work' },
   contact: { kicker: 'Contact', headline: 'Book a scoping call or a 30-minute readiness assessment' },
+  'understanding-global-trade-shifts-insights-for-arubas-economy': { kicker: 'In the news · March 2025', headline: "Global trade shifts and what they mean for Aruba's economy" },
   'privacy-statement': { kicker: 'Privacy statement', headline: 'How we collect, use and protect personal data' },
 };
 

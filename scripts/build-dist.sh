@@ -20,6 +20,8 @@ if [[ -n "${BASE_REF:-}" ]]; then
     's|</urlset>|  <url><loc>https://axioma-corp.com/risk-intelligence/</loc><priority>0.9</priority></url>\n</urlset>|' dist/sitemap.xml
   grep -q '/biometric-intelligence/' dist/sitemap.xml || sed -i '' \
     's|</urlset>|  <url><loc>https://axioma-corp.com/biometric-intelligence/</loc><priority>0.9</priority></url>\n</urlset>|' dist/sitemap.xml
+  grep -q 'understanding-global-trade-shifts' dist/sitemap.xml || sed -i '' \
+    's|</urlset>|  <url><loc>https://axioma-corp.com/understanding-global-trade-shifts-insights-for-arubas-economy</loc><priority>0.5</priority></url>\n</urlset>|' dist/sitemap.xml
   cp _headers dist/
   # Pages deliberately updated beyond the base commit (reviewed, intended for production).
   for f in ${LIVE_OVERRIDES:-courses.html}; do cp "$f" dist/; done
