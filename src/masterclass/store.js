@@ -6,10 +6,10 @@ const ACTIVE = "('submitted','payment_pending','paid_confirmed','waitlisted')";
 
 export const nowIso = () => new Date().toISOString();
 
-export function newReference() {
+export function newReference(prefix = 'AIC26') {
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   const tail = [...bytes].map((b) => REF_ALPHABET[b % REF_ALPHABET.length]).join('');
-  return `AIC26-${tail}`;
+  return `${prefix}-${tail}`;
 }
 
 export async function sha256Hex(input) {
@@ -43,11 +43,11 @@ export async function findByIdempotencyKey(db, key) {
   return db.prepare('SELECT * FROM registrations WHERE idempotency_key = ?1').bind(key).first();
 }
 
-export async function findActiveByEmail(db, emailNorm) {
+export async function findActiveByEmail(db, emailNorm, eventCode = EVENT.code) {
   return db.prepare(
     `SELECT * FROM registrations WHERE event_code = ?1 AND email_norm = ?2
      AND registration_status IN ${ACTIVE} ORDER BY created_at LIMIT 1`,
-  ).bind(EVENT.code, emailNorm).first();
+  ).bind(eventCode, emailNorm).first();
 }
 
 export async function getRegistration(db, id) {
@@ -55,20 +55,20 @@ export async function getRegistration(db, id) {
 }
 
 /** Seats already holding a paid early-bird rate (excludes test records). */
-export async function paidEarlyBirdSeats(db) {
+export async function paidEarlyBirdSeats(db, eventCode = EVENT.code) {
   const row = await db.prepare(
     `SELECT COALESCE(SUM(attendee_count),0) AS n FROM registrations
      WHERE event_code = ?1 AND registration_status = 'paid_confirmed'
      AND discount_reason = 'early_bird' AND is_test = 0`,
-  ).bind(EVENT.code).first();
+  ).bind(eventCode).first();
   return row?.n ?? 0;
 }
 
-export async function paidSeats(db) {
+export async function paidSeats(db, eventCode = EVENT.code) {
   const row = await db.prepare(
     `SELECT COALESCE(SUM(attendee_count),0) AS n FROM registrations
      WHERE event_code = ?1 AND registration_status = 'paid_confirmed' AND is_test = 0`,
-  ).bind(EVENT.code).first();
+  ).bind(eventCode).first();
   return row?.n ?? 0;
 }
 
@@ -96,9 +96,11 @@ export async function updateRegistration(db, id, fields, actor, action, detail) 
   return getRegistration(db, id);
 }
 
-export async function listRegistrations(db, { q = '', status = '', includeTest = false, limit = 500 }) {
+export async function listRegistrations(db, {
+  q = '', status = '', includeTest = false, limit = 500, eventCode = EVENT.code,
+}) {
   const where = ['event_code = ?1'];
-  const binds = [EVENT.code];
+  const binds = [eventCode];
   if (status) { binds.push(status); where.push(`registration_status = ?${binds.length}`); }
   if (!includeTest) where.push('is_test = 0');
   if (q) {
@@ -114,17 +116,21 @@ export async function listRegistrations(db, { q = '', status = '', includeTest =
   return results;
 }
 
-export async function summary(db, includeTest = false) {
+export async function summary(db, includeTest = false, {
+  eventCode = EVENT.code,
+  earlyBirdLimit = PRICING.earlyBirdPaidLimit,
+  earlyBirdDeadline = PRICING.earlyBirdDeadlineIso,
+} = {}) {
   const testClause = includeTest ? '' : 'AND is_test = 0';
   const { results } = await db.prepare(
     `SELECT registration_status AS status, COUNT(*) AS registrations,
             COALESCE(SUM(attendee_count),0) AS seats, COALESCE(SUM(quoted_total),0) AS quoted_awg
      FROM registrations WHERE event_code = ?1 ${testClause} GROUP BY registration_status`,
-  ).bind(EVENT.code).all();
+  ).bind(eventCode).all();
   return {
     byStatus: results,
-    paidEarlyBirdSeats: await paidEarlyBirdSeats(db),
-    earlyBirdLimit: PRICING.earlyBirdPaidLimit,
-    earlyBirdDeadline: PRICING.earlyBirdDeadlineIso,
+    paidEarlyBirdSeats: await paidEarlyBirdSeats(db, eventCode),
+    earlyBirdLimit,
+    earlyBirdDeadline,
   };
 }

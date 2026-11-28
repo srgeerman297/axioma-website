@@ -23,7 +23,7 @@ const paymentDeadlineNote = (r) => (r.discount_reason === 'early_bird_provisiona
   ? `To keep the early-bird rate, your payment must be received by ${PRICING.earlyBirdDeadlineLabel}.`
   : 'Seats are allocated in the order payments are received, so we recommend paying promptly.');
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const yesNo = (v) => (v ? 'Yes' : 'No');
 const venueCell = {
@@ -87,7 +87,7 @@ export async function sendMail(env, { to, subject, text, html, replyTo }) {
 
 // ---------- Templates ----------
 
-function shell(title, bodyHtml) {
+export function shell(title, bodyHtml) {
   return `<!doctype html><html><body style="margin:0;background:#F3F4F6;font-family:Arial,Helvetica,sans-serif;color:#111827">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E5E7EB">
@@ -102,7 +102,7 @@ AXIOMA Corporate Services · Aruba<br>RISK | COMPLIANCE | AUDIT | FINTECH<br>
 </table></td></tr></table></body></html>`;
 }
 
-function rows(pairs) {
+export function rows(pairs) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 16px;font-size:14px">${
     pairs.map(([k, v]) => `<tr><td style="padding:3px 16px 3px 0;color:#4B5563;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:3px 0"><strong>${v?.html ?? esc(v)}</strong></td></tr>`).join('')
   }</table>`;

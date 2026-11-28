@@ -53,7 +53,7 @@ test('/courses lists the approved-for-draft sessions in date order and hides the
   for (const c of shown) assert.ok(html.includes(`datetime="${c.date}T14:00-04:00"`), c.id);
 });
 
-test('fees and the Academy package are shown excluding tax, with no payment button yet', () => {
+test('fees and the Academy package are shown excluding tax', () => {
   assert.match(html, /AWG 350<\/span>/);
   assert.match(html, /AWG 2,500 early bird · AWG 2,700 regular/);
   assert.match(html, /exclude 7% BBO\/BAZV\/BAVP/);
@@ -62,6 +62,20 @@ test('fees and the Academy package are shown excluding tax, with no payment butt
   assert.match(html, /cancelled by AXIOMA, fees paid for it will be refunded in full/);
   assert.doesNotMatch(html, /fees are provisional|proposed fee|provisional fee/i, 'the fees are final');
   assert.equal((html.match(/To be determined and shared/g) || []).length, shown.length + 1, 'location on the summary and on every session');
-  assert.doesNotMatch(html, /REGISTER NOW|PAY NOW|checkout|\/api\/masterclass\/register/i);
-  assert.match(html, /src="\/assets\/site\/js\/page-courses\.js"/);
+  assert.match(html, /src="\/assets\/site\/js\/page-courses-v2\.js"/);
+});
+
+test('/courses has the online registration form for every listed session and the package', () => {
+  assert.match(html, /<form id="acad-form" class="acad-form" action="\/api\/academy\/register" method="post"/);
+  assert.doesNotMatch(html, /\/api\/masterclass\/register|PAY NOW|checkout/i);
+  const options = [...html.matchAll(/<option value="((?:IA|MC)-\d\d|PKG)"/g)].map((m) => m[1]);
+  assert.deepEqual(options, [...shown.toSorted((a, b) => a.date.localeCompare(b.date)).map((c) => c.id), 'PKG']);
+  assert.ok(!options.includes('MC-06'));
+  for (const c of shown) assert.ok(html.includes(`data-acad-pick="${c.id}"`), `register button for ${c.id}`);
+  assert.match(html, /data-acad-pick="PKG"/);
+  assert.match(html, /Registration is open/);
+  assert.match(html, /id="academy-privacy"/);
+  assert.match(html, /ACAD27-PN-2026-11-28/);
+  assert.doesNotMatch(html, /7700000100312347|RBC Royal Bank|Persoonsnummer\)?:? ?10032532/, 'bank details only in the email');
+  assert.doesNotMatch(html, /Opens soon|Registration opens soon/);
 });

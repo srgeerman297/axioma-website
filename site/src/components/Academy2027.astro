@@ -1,8 +1,10 @@
 ---
 // AXIOMA Professional Academy 2027 calendar on /courses. Data: src/data/academy-2027.json.
 // Only 'draft' records are listed: 'pending_partner_approval' (MC-06) stays hidden until written approval.
-// No registration or payment button yet: venue, trainer, capacity, tax and refund terms are still to be confirmed.
+// Registration form posts to /api/academy/register (functions/api/academy/register.js); the
+// server decides price and early bird. Deadlines come from src/academy/config.js, shared with the server.
 import data from '../data/academy-2027.json';
+import { ACADEMY, OFFERS } from '../../../src/academy/config.js';
 import '../styles/academy.css';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -22,6 +24,7 @@ const courses = data.courses
 const nIa = courses.filter((c) => c.track === 'ia').length;
 const nMc = courses.filter((c) => c.track === 'mc').length;
 const { showFees, sessionTime, package: pkg } = data;
+const offerById = Object.fromEntries(OFFERS.map((o) => [o.id, o]));
 ---
 <section id="academy-2027" class="acad" aria-labelledby="acad-title">
   <div class="acad-head">
@@ -32,8 +35,8 @@ const { showFees, sessionTime, package: pkg } = data;
     <p class="acad-intro">
       {cap(WORDS[nIa])} progressive Internal Audit Academy modules and {WORDS[nMc]} specialist masterclasses in Aruba.
       Develop practical expertise in internal auditing, risk, compliance, resilience, AI and finance.
-      Sessions take place on Thursday and Friday afternoons from 2:00 PM to 5:00 PM. Registration opens soon;
-      advance online registration and payment will be required.
+      Sessions take place on Thursday and Friday afternoons from 2:00 PM to 5:00 PM. Registration is open:
+      register online below and pay in advance by bank transfer.
     </p>
   </div>
 
@@ -41,7 +44,7 @@ const { showFees, sessionTime, package: pkg } = data;
     <div><dt>SESSIONS</dt><dd>{courses.length} in 2027</dd></div>
     <div><dt>WHEN</dt><dd>Thu &amp; Fri · {sessionTime}</dd></div>
     <div><dt>LOCATION</dt><dd>{LOCATION}</dd></div>
-    <div><dt>REGISTRATION</dt><dd>Opens soon · online, paid in advance</dd></div>
+    <div><dt>REGISTRATION</dt><dd>Open · online, paid in advance</dd></div>
   </dl>
 
   <div class="acad-filter" role="group" aria-label="Show courses by track" data-acad-filter hidden>
@@ -86,6 +89,10 @@ const { showFees, sessionTime, package: pkg } = data;
               <h3 class="acad-loc">LOCATION</h3>
               <p>{LOCATION}</p>
             </div>
+            <p class="acad-item-cta">
+              <a href="#academy-register" class="acad-btn acad-btn--solid" data-acad-pick={c.id}>REGISTER FOR {c.id} →</a>
+              <span>Early bird until {offerById[c.id].earlyBirdDeadlineLabel} · payment and cancellation by {offerById[c.id].deadlineLabel}</span>
+            </p>
           </div>
         </details>
       </li>
@@ -102,6 +109,7 @@ const { showFees, sessionTime, package: pkg } = data;
       ) : (
         <p class="acad-package-fee">Package rate on request</p>
       )}
+      <a href="#academy-register" class="acad-btn acad-package-btn" data-acad-pick="PKG">REGISTER FOR THE FULL ACADEMY →</a>
     </div>
     <ul class="acad-notes">
       <li>Dates may change once the venue and trainers are confirmed.</li>
@@ -123,8 +131,120 @@ const { showFees, sessionTime, package: pkg } = data;
       </ol>
     </details>
     <div class="acad-cta">
-      <a href="/contact" class="acad-btn acad-btn--solid">REGISTER YOUR INTEREST →</a>
+      <a href="#academy-register" class="acad-btn acad-btn--solid">REGISTER NOW →</a>
       <a href="/contact" class="acad-btn">ASK ABOUT GROUP RATES</a>
     </div>
+  </div>
+
+  <div class="acad-reg" id="academy-register" aria-labelledby="acad-reg-title">
+    <div class="acad-reg-head">
+      <div class="acad-kicker">REGISTER ONLINE</div>
+      <h3 id="acad-reg-title" class="acad-reg-title">Register for a 2027 session</h3>
+      <p>Choose one session or the full Internal Audit Academy. After you submit, we email your reference and the
+        bank-transfer details. Your seat is confirmed once your payment has been received. For three or more
+        colleagues, <a href="/contact">ask about group rates</a> before you pay.</p>
+    </div>
+    <noscript><p class="acad-reg-msg">Online registration needs JavaScript. You can also register by email at info@axioma-corp.com.</p></noscript>
+
+    <form id="acad-form" class="acad-form" action="/api/academy/register" method="post" novalidate>
+      <div id="acad-errors" class="acad-reg-msg acad-reg-msg--err" tabindex="-1" role="alert" hidden></div>
+
+      <div class="acad-field acad-field--wide">
+        <label for="acad-session">Course <span aria-hidden="true">*</span></label>
+        <select id="acad-session" name="session" required>
+          <option value="">Choose a session…</option>
+          {OFFERS.map((o) => (
+            <option value={o.id} data-early={o.earlyBird} data-regular={o.regular}
+              data-eb-until={o.earlyBirdDeadlineIso} data-eb-label={o.earlyBirdDeadlineLabel}
+              data-deadline={o.deadlineIso} data-deadline-label={o.deadlineLabel}>
+              {o.kind === 'package' ? `Full Internal Audit Academy · ${pkg.covers} · ${o.dateLabel}` : `${o.dateLabel} · ${o.id} · ${o.title}`}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="acad-field"><label for="acad-full_name">Full name <span aria-hidden="true">*</span></label>
+        <input id="acad-full_name" name="full_name" autocomplete="name" maxlength="120" required></div>
+      <div class="acad-field"><label for="acad-email">Email <span aria-hidden="true">*</span></label>
+        <input id="acad-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+      <div class="acad-field"><label for="acad-phone">Phone</label>
+        <input id="acad-phone" name="phone" type="tel" autocomplete="tel" maxlength="24"></div>
+      <div class="acad-field"><label for="acad-organization">Organization</label>
+        <input id="acad-organization" name="organization" autocomplete="organization" maxlength="160"></div>
+      <div class="acad-field"><label for="acad-job_title">Job title</label>
+        <input id="acad-job_title" name="job_title" autocomplete="organization-title" maxlength="120"></div>
+      <div class="acad-field"><label for="acad-participant_category">I am a</label>
+        <select id="acad-participant_category" name="participant_category">
+          <option value="">Choose…</option><option value="professional">Professional</option>
+          <option value="student">Student</option><option value="other">Other</option>
+        </select></div>
+      <div class="acad-field"><label for="acad-attendee_count">Number of participants <span aria-hidden="true">*</span></label>
+        <input id="acad-attendee_count" name="attendee_count" type="number" inputmode="numeric" min="1" max={ACADEMY.maxAttendeesPerRegistration} value="1" required></div>
+      <div class="acad-field acad-field--wide" id="acad-names-field" hidden>
+        <label for="acad-participant_names">Names of the other participants, one per line <span aria-hidden="true">*</span></label>
+        <textarea id="acad-participant_names" name="participant_names" rows="3" maxlength="1200"></textarea></div>
+
+      <div class="acad-check acad-field--wide"><input id="acad-billing_required" name="billing_required" type="checkbox" value="1">
+        <label for="acad-billing_required">Invoice my employer or another organization</label></div>
+      <div class="acad-billing acad-field--wide" id="acad-billing-fields" hidden>
+        <div class="acad-field"><label for="acad-billing_name">Invoice to (name) <span aria-hidden="true">*</span></label>
+          <input id="acad-billing_name" name="billing_name" maxlength="160"></div>
+        <div class="acad-field"><label for="acad-invoice_email">Invoice email</label>
+          <input id="acad-invoice_email" name="invoice_email" type="email" maxlength="160"></div>
+        <div class="acad-field"><label for="acad-billing_address">Billing address</label>
+          <input id="acad-billing_address" name="billing_address" maxlength="400"></div>
+        <div class="acad-field"><label for="acad-tax_id">Tax number (Persoonsnummer)</label>
+          <input id="acad-tax_id" name="tax_id" maxlength="40"></div>
+      </div>
+
+      <div class="acad-field acad-field--wide"><label for="acad-access_request">Accessibility or dietary needs</label>
+        <input id="acad-access_request" name="access_request" maxlength="500"></div>
+
+      <div class="acad-quote acad-field--wide" aria-live="polite">
+        <span class="acad-kicker">QUOTED FEE</span>
+        <strong id="acad-quote-amt">Choose a session</strong>
+        <span id="acad-quote-note">Fees exclude 7% BBO/BAZV/BAVP, which is added to the invoice.</span>
+      </div>
+
+      <div class="acad-check acad-field--wide"><input id="acad-marketing_opt_in" name="marketing_opt_in" type="checkbox" value="1">
+        <label for="acad-marketing_opt_in">Optional: email me about future AXIOMA trainings. You can withdraw at any time.</label></div>
+      <div class="acad-check acad-field--wide"><input id="acad-terms_accepted" name="terms_accepted" type="checkbox" value="1" required>
+        <label for="acad-terms_accepted">I accept the <a href="#academy-terms">registration, cancellation and refund terms</a> and the <a href="#academy-privacy">registration privacy notice</a>. <span aria-hidden="true">*</span></label></div>
+
+      <div class="acad-hp" aria-hidden="true"><label for="acad-website">Leave this field empty</label>
+        <input id="acad-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="form_started_at" id="acad-form_started_at">
+      <input type="hidden" name="idempotency_key" id="acad-idempotency_key">
+      <input type="hidden" name="source_campaign" id="acad-source_campaign">
+
+      <div class="acad-field--wide"><button type="submit" class="acad-btn acad-btn--solid acad-submit"><span class="t">SUBMIT REGISTRATION</span> →</button></div>
+    </form>
+
+    <div id="acad-success" class="acad-success" tabindex="-1" hidden>
+      <div class="acad-kicker">REGISTRATION RECEIVED · PAYMENT PENDING</div>
+      <p class="acad-reg-title" id="acad-s-title"></p>
+      <dl class="acad-facts">
+        <div><dt>REFERENCE</dt><dd id="acad-s-ref"></dd></div>
+        <div><dt>STATUS</dt><dd id="acad-s-status"></dd></div>
+        <div><dt>QUOTED FEE</dt><dd id="acad-s-fee"></dd></div>
+        <div><dt>PAY BY</dt><dd id="acad-s-deadline"></dd></div>
+      </dl>
+      <p id="acad-s-extra"></p>
+      <p><button type="button" class="acad-btn" id="acad-again">REGISTER FOR ANOTHER SESSION</button></p>
+    </div>
+
+    <details class="acad-terms" id="academy-privacy">
+      <summary>Registration privacy notice</summary>
+      <ol class="acad-privacy">
+        <li><strong>Controller:</strong> AXIOMA Corporate Services, Tamarijn 9-S, Ayo, Aruba · privacy@axioma-corp.com.</li>
+        <li><strong>What we collect:</strong> the details you enter in this form, the time of your submission and consents, and limited technical data used to prevent abuse (a one-way hash of your IP address, kept for rate-limiting only).</li>
+        <li><strong>Why:</strong> to administer your registration, invoicing, payment reconciliation, attendance and certificates. If you tick the optional box, we also email you about future AXIOMA trainings; you can withdraw that consent at any time.</li>
+        <li><strong>Accessibility and dietary information</strong> is used only to make arrangements for your session and is deleted afterwards.</li>
+        <li><strong>Storage and sharing:</strong> registrations are stored in an access-controlled database operated for AXIOMA by Cloudflare, Inc., and emails are sent through Microsoft 365. Data may be processed outside Aruba by these providers. We do not sell your data or share it with third parties for their marketing.</li>
+        <li><strong>Retention:</strong> registration records are kept for 24 months after the session (invoicing records as required by law); accessibility and dietary notes are deleted within 30 days after the session.</li>
+        <li><strong>Your rights:</strong> you may request access, correction, deletion or withdrawal of consent by emailing privacy@axioma-corp.com.</li>
+        <li>Notice version {ACADEMY.privacyNoticeVersion}.</li>
+      </ol>
+    </details>
   </div>
 </section>

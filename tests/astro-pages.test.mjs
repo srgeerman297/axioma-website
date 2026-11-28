@@ -81,5 +81,8 @@ test('no links to pages that do not exist', () => {
     }
   }
   assert.match(read('index.html'), /href="\/understanding-global-trade-shifts-insights-for-arubas-economy"/);
-  assert.doesNotMatch(read('courses.html'), /UPCOMING|REGISTER NOW/);
+  // The 2026 masterclass has been held: no sign-up link to it. REGISTER NOW now opens the 2027 form.
+  assert.doesNotMatch(read('courses.html'), /UPCOMING/);
+  assert.doesNotMatch(read('courses.html'), /href="\/ai-compliance-masterclass-2026\/[^"]*"[^>]*>[^<]*REGISTER/);
+  assert.match(read('courses.html'), /href="#academy-register"[^>]*>REGISTER NOW →/);
 });

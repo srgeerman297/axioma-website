@@ -1,8 +1,10 @@
 // /api/masterclass/admin/* — back office. Requires `Authorization: Bearer <ADMIN_TOKEN>`.
 // Routes:
-//   GET  summary
-//   GET  registrations?q=&status=&include_test=1
-//   GET  export.csv?status=&include_test=1
+//   GET  events                       (AI in Compliance 2026 + every Academy 2027 session)
+//   GET  summary?event=
+//   GET  registrations?event=&q=&status=&include_test=1
+//   GET  export.csv?event=&status=&include_test=1
+// `event` is an event_code (default: the 2026 masterclass, AIC-2026-11).
 //   GET  registrations/:id            (includes audit trail)
 //   POST registrations/:id/payment    {payment_received_at, invoice_reference?, amount_received?}
 //   POST registrations/:id/status     {status, note?}   (payment_pending|waitlisted|cancelled|refunded)
@@ -12,7 +14,11 @@
 //   POST registrations/:id/send-shufti-followup
 //   POST registrations/:id/resend-ack
 //   DELETE registrations/:id          (TEST records only)
-import { REG_STATUSES, settleRate, withTax } from '../../../../src/masterclass/config.js';
+import { EVENT, PRICING, REG_STATUSES, settleRate, withTax } from '../../../../src/masterclass/config.js';
+import {
+  ACADEMY, OFFERS, findOfferByCode, isAcademyCode, settleRate as settleAcademyRate,
+} from '../../../../src/academy/config.js';
+import { academyAcknowledgment, academyPaidConfirmation } from '../../../../src/academy/email.js';
 import {
   getRegistration, listRegistrations, nowIso, paidEarlyBirdSeats, paidSeats,
   rateLimited, sha256Hex, summary, updateRegistration,
@@ -26,6 +32,22 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
 });
 const fail = (error, status = 400) => json({ ok: false, error }, status);
+
+const EVENTS = [
+  { code: EVENT.code, label: `${EVENT.name} · 19 Nov 2026`, earlyBirdLimit: PRICING.earlyBirdPaidLimit, earlyBirdDeadline: PRICING.earlyBirdDeadlineIso },
+  ...OFFERS.map((o) => ({
+    code: o.code,
+    label: o.kind === 'package' ? `Academy 2027 · ${o.title}` : `Academy 2027 · ${o.id} · ${o.date} · ${o.title}`,
+    earlyBirdLimit: ACADEMY.earlyBirdPaidLimit,
+    earlyBirdDeadline: o.earlyBirdDeadlineIso,
+  })),
+];
+const eventFor = (code) => EVENTS.find((e) => e.code === (code || EVENT.code)) || null;
+
+const ackFor = (r) => (isAcademyCode(r.event_code) ? academyAcknowledgment(r) : registrantAcknowledgment(r));
+const confirmationFor = (r, env) => (isAcademyCode(r.event_code)
+  ? academyPaidConfirmation(r, env.ACADEMY_LOCATION_LABEL)
+  : paidConfirmation(r, env.VENUE_LABEL));
 
 const ADMIN_FAIL_LIMIT = { limit: 10, windowSec: 900 };
 
@@ -46,7 +68,7 @@ async function authorized(request, env) {
 }
 
 const CSV_COLUMNS = [
-  'registration_id', 'created_at', 'registration_status', 'payment_status', 'full_name', 'email', 'phone',
+  'registration_id', 'event_code', 'created_at', 'registration_status', 'payment_status', 'full_name', 'email', 'phone',
   'organization', 'job_title', 'participant_category', 'attendee_count', 'participant_names',
   'topic_interest', 'billing_required', 'billing_name', 'invoice_email', 'billing_address', 'tax_id',
   'access_request', 'applied_rate', 'currency', 'quoted_total', 'discount_reason', 'invoice_reference',
@@ -67,11 +89,14 @@ async function recordPayment(db, r, body) {
   }
   const paidAt = body.payment_received_at || nowIso();
   if (Number.isNaN(Date.parse(paidAt))) return fail('payment_received_at must be an ISO date/time.');
-  const { rate, reason } = settleRate({
+  const settleArgs = {
     paymentReceivedAt: paidAt,
     attendeeCount: r.attendee_count,
-    paidEarlyBirdSeats: r.is_test ? 0 : await paidEarlyBirdSeats(db),
-  });
+    paidEarlyBirdSeats: r.is_test ? 0 : await paidEarlyBirdSeats(db, r.event_code),
+  };
+  const offer = isAcademyCode(r.event_code) ? findOfferByCode(r.event_code) : null;
+  if (isAcademyCode(r.event_code) && !offer) return fail(`Unknown course ${r.event_code}.`, 409);
+  const { rate, reason } = offer ? settleAcademyRate(offer, settleArgs) : settleRate(settleArgs);
   const due = rate * r.attendee_count;          // net, excl. turnover taxes
   const dueInclTax = withTax(due);
   const amount = body.amount_received == null || body.amount_received === '' ? null : Number(body.amount_received);
@@ -138,7 +163,7 @@ async function routeRegistration(ctx, id, action) {
       return json({ ok: true, registration: await updateRegistration(db, id, { notes: [r.notes, `[${nowIso()}] ${String(body.note).slice(0, 1000)}`].filter(Boolean).join('\n') }, 'admin', 'note_added') });
     case 'send-confirmation': {
       if (r.registration_status !== 'paid_confirmed') return fail('Confirmation can only be sent after payment is recorded.', 409);
-      const status = await sendMail(env, { to: r.email, ...paidConfirmation(r, env.VENUE_LABEL) });
+      const status = await sendMail(env, { to: r.email, ...confirmationFor(r, env) });
       const fields = status === 'sent' ? { confirmation_sent_at: nowIso() } : {};
       return json({ ok: status === 'sent', email_status: status, registration: await updateRegistration(db, id, fields, 'admin', 'confirmation_email', { status }) });
     }
@@ -149,7 +174,7 @@ async function routeRegistration(ctx, id, action) {
       return json({ ok: status === 'sent', email_status: status, registration: await updateRegistration(db, id, fields, 'admin', 'shufti_followup_email', { status }) });
     }
     case 'resend-ack': {
-      const status = await sendMail(env, { to: r.email, ...registrantAcknowledgment(r) });
+      const status = await sendMail(env, { to: r.email, ...ackFor(r) });
       return json({ ok: status === 'sent', email_status: status, registration: await updateRegistration(db, id, { ack_email_status: status }, 'admin', 'ack_resent', { status }) });
     }
     default:
@@ -173,23 +198,31 @@ export async function onRequest(ctx) {
   const path = Array.isArray(params.path) ? params.path : [params.path].filter(Boolean);
   const url = new URL(request.url);
   const includeTest = url.searchParams.get('include_test') === '1';
+  const ev = eventFor(url.searchParams.get('event'));
+  if (!ev) return fail('Unknown event.', 404);
+  const eventCode = ev.code;
 
+  if (request.method === 'GET' && path[0] === 'events') {
+    return json({ ok: true, events: EVENTS.map(({ code, label }) => ({ code, label })) });
+  }
   if (request.method === 'GET' && path[0] === 'summary') {
-    return json({ ok: true, ...(await summary(db, includeTest)), paidSeats: await paidSeats(db), capacity: env.CAPACITY || 'TBC' });
+    const s = await summary(db, includeTest, { eventCode, earlyBirdLimit: ev.earlyBirdLimit, earlyBirdDeadline: ev.earlyBirdDeadline });
+    const capacity = eventCode === EVENT.code ? (env.CAPACITY || 'TBC') : 'not set';
+    return json({ ok: true, event: ev.code, ...s, paidSeats: await paidSeats(db, eventCode), capacity });
   }
   if (request.method === 'GET' && path[0] === 'registrations' && path.length === 1) {
     const rows = await listRegistrations(db, {
-      q: url.searchParams.get('q') || '', status: url.searchParams.get('status') || '', includeTest,
+      q: url.searchParams.get('q') || '', status: url.searchParams.get('status') || '', includeTest, eventCode,
     });
     return json({ ok: true, count: rows.length, registrations: rows });
   }
   if (request.method === 'GET' && path[0] === 'export.csv') {
-    const rows = await listRegistrations(db, { status: url.searchParams.get('status') || '', includeTest, limit: 2000 });
+    const rows = await listRegistrations(db, { status: url.searchParams.get('status') || '', includeTest, limit: 2000, eventCode });
     const csv = [CSV_COLUMNS.join(','), ...rows.map((r) => CSV_COLUMNS.map((c) => csvCell(r[c])).join(','))].join('\r\n');
     return new Response(`﻿${csv}`, {
       headers: {
         'content-type': 'text/csv; charset=utf-8',
-        'content-disposition': `attachment; filename="aic26-registrations-${new Date().toISOString().slice(0, 10)}.csv"`,
+        'content-disposition': `attachment; filename="${eventCode.toLowerCase()}-registrations-${new Date().toISOString().slice(0, 10)}.csv"`,
         'cache-control': 'no-store', 'x-robots-tag': 'noindex',
       },
     });

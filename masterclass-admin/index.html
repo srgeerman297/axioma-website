@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Masterclass Registrations – AXIOMA back office</title>
+<title>Course Registrations – AXIOMA back office</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   :root { --bg:#06070A; --s:#0D1017; --ink:#EDEEF0; --m:#A7ACB5; --d:#8B93A0; --line:rgba(255,255,255,.14); --blue:#4D8BFF; --warn:#F5C76A; --ok:#7FE0B0; --err:#FF8A8A; }
@@ -37,7 +37,7 @@
 </style>
 </head>
 <body>
-<h1>AI in Compliance — registrations</h1>
+<h1>Course registrations</h1>
 <p class="sub">AXIOMA BACK OFFICE · CONFIDENTIAL · DO NOT SHARE EXPORTS</p>
 
 <form id="login" class="bar" autocomplete="off">
@@ -49,6 +49,7 @@
 <section id="app" hidden>
   <div class="stats" id="stats"></div>
   <form id="filters" class="bar">
+    <select id="event" aria-label="Course" style="max-width:100%"><option value="">AI in Compliance · 19 Nov 2026</option></select>
     <input id="q" type="search" placeholder="Search name, email, ref, org, invoice" size="34" aria-label="Search">
     <select id="status" aria-label="Status filter">
       <option value="">All statuses</option><option>payment_pending</option><option>paid_confirmed</option><option>waitlisted</option><option>cancelled</option><option>refunded</option>
@@ -86,8 +87,22 @@
 
   function lock() { token = ''; try { sessionStorage.removeItem('aic26_admin'); } catch {} $('#app').hidden = true; $('#login').hidden = false; }
 
+  const evParams = (extra = {}) => {
+    const p = new URLSearchParams(extra);
+    if ($('#event').value) p.set('event', $('#event').value);
+    if ($('#incTest').checked) p.set('include_test', '1');
+    return p;
+  };
+
+  async function loadEvents() {
+    const d = await (await api('events')).json();
+    const sel = $('#event'); const keep = sel.value;
+    sel.replaceChildren(...d.events.map((e, i) => el('option', { value: i === 0 ? '' : e.code, textContent: e.label })));
+    sel.value = keep;
+  }
+
   async function loadStats() {
-    const d = await (await api(`summary${$('#incTest').checked ? '?include_test=1' : ''}`)).json();
+    const d = await (await api(`summary?${evParams()}`)).json();
     const s = $('#stats'); s.replaceChildren();
     for (const r of d.byStatus) s.append(el('div', { className: 'stat' }, el('span', { textContent: r.status.toUpperCase() }), el('b', { textContent: `${r.registrations} reg · ${r.seats} seats` })));
     s.append(el('div', { className: 'stat' }, el('span', { textContent: 'EARLY-BIRD PAID SEATS' }), el('b', { textContent: `${d.paidEarlyBirdSeats} / ${d.earlyBirdLimit}` })));
@@ -120,7 +135,9 @@
       { label: 'Payment received (date & time, Aruba)', name: 'payment_received_at', type: 'datetime-local', value: local, required: true },
       { label: 'Invoice reference', name: 'invoice_reference', value: r.invoice_reference || '' },
       { label: `Amount received (AWG, incl. taxes) — quoted ${(r.quoted_total * 1.07).toFixed(2)}`, name: 'amount_received', type: 'number', value: (r.quoted_total * 1.07).toFixed(2) },
-      { node: el('p', { className: 'sub', textContent: 'The server decides the final rate: early bird (AWG 275) only if registered and paid by 6 Nov and within the first 15 paid seats; otherwise AWG 375. Amounts exclude 7% BBO/BAZV/BAVP.' }) },
+      { node: el('p', { className: 'sub', textContent: r.event_code.startsWith('ACAD27-')
+        ? 'The server decides the final rate: early bird only if paid by the early-bird date (14 days before the session) and within the first 10 paid seats for this course; otherwise the regular rate. Amounts exclude 7% BBO/BAZV/BAVP. Apply group discounts by hand in the amount and a note.'
+        : 'The server decides the final rate: early bird (AWG 275) only if registered and paid by 6 Nov and within the first 15 paid seats; otherwise AWG 375. Amounts exclude 7% BBO/BAZV/BAVP.' }) },
     ], (v) => post(r.registration_id, 'payment', { ...v, payment_received_at: new Date(v.payment_received_at).toISOString() }));
   }
 
@@ -172,8 +189,7 @@
 
   async function refresh(clear = true) {
     if (clear) say('Loading…');
-    const p = new URLSearchParams({ q: $('#q').value, status: $('#status').value });
-    if ($('#incTest').checked) p.set('include_test', '1');
+    const p = evParams({ q: $('#q').value, status: $('#status').value });
     const d = await (await api(`registrations?${p}`)).json();
     $('#rows').replaceChildren(...d.registrations.map(row));
     await loadStats();
@@ -181,9 +197,7 @@
   }
 
   async function exportCsv() {
-    const p = new URLSearchParams({ status: $('#status').value });
-    if ($('#incTest').checked) p.set('include_test', '1');
-    const res = await api(`export.csv?${p}`);
+    const res = await api(`export.csv?${evParams({ status: $('#status').value })}`);
     const blob = await res.blob();
     const a = el('a', { href: URL.createObjectURL(blob), download: (res.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'registrations.csv' });
     document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
@@ -191,13 +205,14 @@
 
   $('#login').addEventListener('submit', async (e) => {
     e.preventDefault(); token = $('#token').value.trim();
-    try { await refresh(); try { sessionStorage.setItem('aic26_admin', token); } catch {} $('#login').hidden = true; $('#app').hidden = false; $('#token').value = ''; }
+    try { await loadEvents(); await refresh(); try { sessionStorage.setItem('aic26_admin', token); } catch {} $('#login').hidden = true; $('#app').hidden = false; $('#token').value = ''; }
     catch (err) { say(err.message, 'e'); $('#app').hidden = false; }
   });
   $('#filters').addEventListener('submit', (e) => { e.preventDefault(); refresh().catch((err) => say(err.message, 'e')); });
   $('#export').addEventListener('click', () => exportCsv().catch((err) => say(err.message, 'e')));
   $('#lock').addEventListener('click', lock);
-  if (token) refresh().then(() => { $('#login').hidden = true; $('#app').hidden = false; }).catch(() => lock());
+  $('#event').addEventListener('change', () => refresh().catch((err) => say(err.message, 'e')));
+  if (token) loadEvents().then(() => refresh()).then(() => { $('#login').hidden = true; $('#app').hidden = false; }).catch(() => lock());
 })();
 </script>
 </body>
