@@ -31,6 +31,7 @@ test('no page loads anything from the old WordPress host or unpkg', () => {
     assert.doesNotMatch(html, /wp-content\/uploads|unpkg\.com/, f);
   }
   assert.ok(template('index.html').includes('s.src="/assets/vendor/three-0.160.0.min.js"'));
+  assert.ok(template('index.html').includes('src="/assets/img/axioma-leadership-home.webp"'));
 });
 
 test('LOGIN link is gone and leadership photo is labelled', () => {

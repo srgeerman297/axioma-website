@@ -19,7 +19,7 @@ Static site on **Cloudflare Pages**. It is not WordPress: the old WordPress inst
 - `functions/api/masterclass/`: Pages Functions. `register.js` takes public sign-ups; `admin/[[path]].js` is the back-office API.
 - `functions/api/contact.js`: the contact-page enquiry endpoint. It emails info@ through the same Graph mailer (reply-to = enquirer), stores nothing except a hashed-IP rate-limit row, and has no third-party form service. Validation and the email template live in `src/contact/enquiry.js`.
 - `src/masterclass/`: `config.js` (event, venue, pricing and payment constants), `email.js`, `store.js` (D1), `validate.js`.
-- `assets/img/` (WebP copies of every image the old WordPress host used to serve), `assets/docs/` (service booklets), `assets/vendor/` (three.js 0.160.0, same bytes as the unpkg copy), `assets/preloader.mp4` (replaces the 1 MB GIF), `404.html`, `favicon.ico`.
+- `assets/img/` (WebP copies of every image the old WordPress host used to serve), `assets/docs/` (service booklets), `assets/vendor/` (three.js 0.160.0, same bytes as the unpkg copy), `assets/axioma-preloader.mp4` (replaces the 1 MB GIF), `404.html`, `favicon.ico`.
 - Other folders:
   - `migrations/`: D1 schema.
   - `docs/masterclass/OPERATIONS.md`: the operator runbook.
@@ -32,7 +32,7 @@ Only what this script copies goes live.
 - **With `BASE_REF=<commit>`** (how production is built):
   - The root pages, `_redirects`, `robots.txt`, `sitemap.xml` and `assets/` come from that commit.
   - It adds sitemap lines for the masterclass, press, managed-finance, risk-intelligence and biometric-intelligence pages, and copies `_headers` from the working tree.
-  - It copies `LIVE_OVERRIDES` (default `courses.html`) from the working tree, plus named assets: the wordmark, og-aic26, `preloader.mp4`, `assets/press|img|docs|vendor/`, `404.html` and `favicon.ico`.
+  - It copies `LIVE_OVERRIDES` (default `courses.html`) from the working tree, plus named assets: the wordmark, og-aic26, `axioma-preloader.mp4`, `assets/press|img|docs|vendor/`, `404.html` and `favicon.ico`.
 - **Without `BASE_REF`**: everything comes from the working tree.
 - **In both cases**:
   1. It copies these section folders: `ai-compliance-masterclass-2026 masterclass-admin press managed-finance risk-intelligence biometric-intelligence`.

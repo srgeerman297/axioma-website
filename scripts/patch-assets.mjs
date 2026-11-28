@@ -27,8 +27,13 @@ const LABELS = [
   ['<img src="{{ t.photo }}" alt=""', '<img src="{{ t.photo }}" alt="{{ t.name }}"'],
 ];
 
+// Local copies saved under a different name. A file that once got stuck in Cloudflare's cache
+// (see CLAUDE.md) must be shipped under a new name rather than overwritten.
+const RENAMED = { 'CMP_9412_websize-topaz-enhance-2.7x-faceai-sharpen': 'axioma-leadership-home' };
+
 function localPath(name, ext) {
-  const rel = ext === 'pdf' ? `/assets/docs/${name}.pdf` : `/assets/img/${name}.webp`;
+  const local = RENAMED[name] || name;
+  const rel = ext === 'pdf' ? `/assets/docs/${local}.pdf` : `/assets/img/${local}.webp`;
   if (!fs.existsSync(path.join(dir, rel))) throw new Error(`missing ${rel}: convert the old WordPress file into assets/ first`);
   return rel;
 }

@@ -2,7 +2,7 @@
 // make it light. Every design-tool bundle embeds the same gzip-compressed preloader script; in
 // each page under the given directory (default: dist/) we:
 //   - add a pathname guard (homepage only) and skip it for prefers-reduced-motion,
-//   - swap the 1 MB assets/preloader.gif for the 120 KB assets/preloader.mp4 (same animation),
+//   - swap the 1 MB assets/preloader.gif for the 120 KB assets/axioma-preloader.mp4 (same animation),
 //   - shorten the minimum show time (1.5 s -> 0.9 s) and the hard ceiling (9 s -> 4 s).
 // Usage: node scripts/patch-preloader.mjs [dir]
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ const EDITS = [
    `  const img = document.createElement('video');
   img.muted = true; img.loop = true; img.autoplay = true; img.playsInline = true;
   img.setAttribute('muted', ''); img.setAttribute('playsinline', '');
-  img.src = '/assets/preloader.mp4';
+  img.src = '/assets/axioma-preloader.mp4';
   img.style.cssText = 'display:block;width:min(300px,52vw);height:auto;aspect-ratio:1/1;background:#000';`],
   ['setTimeout(finish, 9000);', 'setTimeout(finish, 4000);'],
 ];

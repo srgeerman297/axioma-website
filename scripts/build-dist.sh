@@ -23,7 +23,7 @@ if [[ -n "${BASE_REF:-}" ]]; then
   cp _headers dist/
   # Pages deliberately updated beyond the base commit (reviewed, intended for production).
   for f in ${LIVE_OVERRIDES:-courses.html}; do cp "$f" dist/; done
-  cp assets/axioma-wordmark.png assets/og-aic26.png assets/preloader.mp4 dist/assets/
+  cp assets/axioma-wordmark.png assets/og-aic26.png assets/axioma-preloader.mp4 dist/assets/
   cp -R assets/press assets/img assets/docs assets/vendor dist/assets/
   cp 404.html favicon.ico dist/
 else
