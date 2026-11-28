@@ -176,7 +176,7 @@ function postProcess(html, name, assets) {
     if (!assets[id]) throw new Error(`${name}: unknown resource ${id}`);
     return `src="${assets[id]}"`;
   });
-  s = s.replace(/src="about:blank#[0-9a-f-]{36}"/g, 'src="/embed/coverage.html"');
+  s = s.replace(/src="about:blank#[0-9a-f-]{36}"/g, 'src="/embed/coverage"'); // Pages serves .html without the extension
   // Links.
   s = s.replace(/href="\.\/(Axioma [^"#]+\.dc\.html)(#[^"]*)?"/g, (all, f, h = '') => {
     if (!LINKS[f]) throw new Error(`${name}: unknown link ${f}`);
