@@ -32,11 +32,13 @@ else
 fi
 
 cp -R ai-compliance-masterclass-2026 masterclass-admin press managed-finance risk-intelligence biometric-intelligence dist/
-node scripts/patch-preloader.mjs dist
-node scripts/patch-footer.mjs dist
-node scripts/patch-risk-intelligence.mjs dist
-node scripts/patch-biometric-intelligence.mjs dist
-node scripts/patch-assets.mjs dist
-node scripts/patch-nav.mjs dist
-node scripts/patch-contact-form.mjs dist
+node scripts/patch-assets.mjs dist   # section pages: old WordPress image URLs -> /assets/img
+
+# Main pages (home, about, services, contact, ...): static HTML built by Astro from site/.
+# They replace the old design-tool bundle pages of the same name. The patch-preloader/footer/
+# risk-intelligence/biometric-intelligence/nav/contact-form scripts produced the content these
+# pages were converted from; they are no longer part of the build.
+[[ -d site/node_modules ]] || npm --prefix site ci --no-fund --no-audit
+(cd site && npx astro build >/dev/null)
+cp -R site/dist/. dist/
 echo "dist/ ready${BASE_REF:+ (base $BASE_REF)}: $(find dist -type f | wc -l | tr -d ' ') files"

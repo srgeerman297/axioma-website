@@ -1,0 +1,9 @@
+*, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #06070A; color: #EDEEF0; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #4D8BFF; }
+  ::selection { background: #1E4FD8; color: #fff; }
+  @keyframes axmarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes axscan { 0% { transform: translateY(0); } 100% { transform: translateY(88px); } }
+  @keyframes axsweep { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateY(var(--axsweep, 260px)); opacity: 0; } }

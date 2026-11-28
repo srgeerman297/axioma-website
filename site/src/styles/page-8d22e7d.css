@@ -1,0 +1,6 @@
+*, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #06070A; color: #EDEEF0; font-family: Archivo, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #4D8BFF; }
+  ::selection { background: #1E4FD8; color: #fff; }

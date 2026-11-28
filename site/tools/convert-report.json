@@ -1,0 +1,222 @@
+{
+  "index": {
+    "title": "AXIOMA – We Are Not The Next Of Them, But The First Of Us",
+    "description": "AXIOMA — Risk Management, Compliance, Internal Audit, Assurance and Fintech services across Aruba, Curaçao, Sint Maarten and Suriname.",
+    "canonical": "https://axioma-corp.com/",
+    "ogTitle": "AXIOMA – We Are Not The Next Of Them, But The First Of Us",
+    "cssFile": "page-1a5c61c.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": true
+  },
+  "about": {
+    "title": "About Us – AXIOMA",
+    "description": "About AXIOMA — the team, the operating method, and how engagements are scoped, contracted and handed over with evidence.",
+    "canonical": "https://axioma-corp.com/about",
+    "ogTitle": "About Us – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "name": {
+    "title": "The Name – AXIOMA",
+    "description": "The name AXIOMA comes from the word axiom — a fundamental principle upon which a larger system is built.",
+    "canonical": "https://axioma-corp.com/name",
+    "ogTitle": "The Name – AXIOMA",
+    "cssFile": "page-8d22e7d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "compliance": {
+    "title": "Compliance Services – AXIOMA",
+    "description": "Compliance services: tailored regulatory frameworks, policy design and expert guidance for organisations in Aruba, Curaçao, Sint Maarten and Suriname.",
+    "canonical": "https://axioma-corp.com/compliance",
+    "ogTitle": "Compliance Services – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "risk-management": {
+    "title": "Risk Management – AXIOMA",
+    "description": "Risk management: identifying, assessing and mitigating risks to protect your organisation and support strategic growth.",
+    "canonical": "https://axioma-corp.com/risk-management",
+    "ogTitle": "Risk Management – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "audit": {
+    "title": "Audit Services – AXIOMA",
+    "description": "Internal and external audit: independent assurance that strengthens internal controls and improves transparency.",
+    "canonical": "https://axioma-corp.com/audit",
+    "ogTitle": "Audit Services – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "fintech": {
+    "title": "Fintech Services – AXIOMA",
+    "description": "Fintech services: KYC/AML automation, data security and compliance workflows for financial and digital businesses.",
+    "canonical": "https://axioma-corp.com/fintech",
+    "ogTitle": "Fintech Services – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "solutions": {
+    "title": "Solutions – AXIOMA",
+    "description": "Solutions: software and automation partnerships that support compliance, onboarding and day-to-day operations.",
+    "canonical": "https://axioma-corp.com/solutions",
+    "ogTitle": "Solutions – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "case-studies": {
+    "title": "Case Studies – AXIOMA",
+    "description": "Case studies: how AXIOMA scoped, delivered and handed over client engagements.",
+    "canonical": "https://axioma-corp.com/case-studies",
+    "ogTitle": "Case Studies – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "case-artificial-intelligence": {
+    "title": "Artificial Intelligence – AXIOMA",
+    "description": "Case study: cutting onboarding time with AI-supported KYC and compliance workflows.",
+    "canonical": "https://axioma-corp.com/case-artificial-intelligence",
+    "ogTitle": "Artificial Intelligence – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "courses": {
+    "title": "Courses – AXIOMA",
+    "description": "Upcoming: AI in Compliance masterclass, Thursday 19 November 2026 in Aruba. Plus public and in-house training in internal audit, AML/CFT, risk, compliance and governance.",
+    "canonical": "https://axioma-corp.com/courses",
+    "ogTitle": "Courses – AXIOMA",
+    "cssFile": "page-0be409d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "faq": {
+    "title": "FAQ – AXIOMA",
+    "description": "Answers to common questions about scope, fees, timelines and how AXIOMA engagements work.",
+    "canonical": "https://axioma-corp.com/faq",
+    "ogTitle": "FAQ – AXIOMA",
+    "cssFile": "page-8d22e7d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "contact": {
+    "title": "Contact Us – AXIOMA",
+    "description": "Contact AXIOMA — book a scoping call or a 30-minute readiness assessment. Aruba based, serving the Dutch Caribbean and Suriname.",
+    "canonical": "https://axioma-corp.com/contact",
+    "ogTitle": "Contact Us – AXIOMA",
+    "cssFile": "page-1042aae.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/tilt.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  },
+  "privacy-statement": {
+    "title": "Privacy Statement – AXIOMA",
+    "description": "How AXIOMA collects, uses, stores and protects personal data, and the rights you have over it.",
+    "canonical": "https://axioma-corp.com/privacy-statement",
+    "ogTitle": "Privacy Statement – AXIOMA",
+    "cssFile": "page-8d22e7d.css",
+    "scripts": [
+      "/assets/site/js/preloader.js",
+      "/assets/site/js/whatsapp-chat.js",
+      "/assets/site/js/sensor-cursor.js",
+      "/assets/site/js/hud.js",
+      "/assets/site/js/parallax.js"
+    ],
+    "loadsThree": false
+  }
+}

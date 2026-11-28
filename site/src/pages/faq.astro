@@ -1,0 +1,268 @@
+---
+// Converted from the design-tool bundle by tools/convert-bundles.mjs; edit freely from here on.
+import Base from '../layouts/Base.astro';
+import faq from '../data/faq.json';
+import '../styles/page-8d22e7d.css';
+import '../styles/hover.css';
+
+const page = {
+  "slug": "faq",
+  "title": "FAQ – AXIOMA",
+  "description": "Answers to common questions about scope, fees, timelines and how AXIOMA engagements work.",
+  "canonical": "https://axioma-corp.com/faq"
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const scripts = ["/assets/site/js/whatsapp-chat.js","/assets/site/js/sensor-cursor.js","/assets/site/js/hud.js","/assets/site/js/parallax.js"];
+---
+<Base {...page} scripts={scripts} jsonLd={[faqLd]} pageScript="/assets/site/js/page-faq.js">
+<div style="background:#06070A;overflow-x:hidden">
+
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:14px 4vw;background:rgba(6,7,10,0.74);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.09)">
+    <a href="/" style="display:flex;align-items:center;gap:12px">
+      <img src="/assets/img/cropped-axioma-logo-only-270x270.webp" alt="" style="display:block;width:30px;height:30px;object-fit:contain">
+      <img src="/assets/site/img/axioma-wordmark.webp" alt="AXIOMA" style="display:block;width:clamp(104px,9vw,132px);height:auto;filter:invert(1)">
+    </a>
+    <nav style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;color:#A7ACB5">
+      <a href="/#services" style="display:flex;gap:6px"><span style="color:#3C4250">01</span>SERVICES</a>
+      <a href="/about" style="display:flex;gap:6px"><span style="color:#3C4250">02</span>ABOUT</a>
+      <a href="/solutions" style="display:flex;gap:6px"><span style="color:#3C4250">03</span>SOLUTIONS</a>
+      <a href="/case-studies" style="display:flex;gap:6px"><span style="color:#3C4250">04</span>CASE STUDIES</a>
+      <a href="/courses" style="display:flex;gap:6px"><span style="color:#3C4250">05</span>COURSES</a>
+      <a href="/faq" style="display:flex;gap:6px;color:#EDEEF0"><span style="color:#4D8BFF">06</span>FAQ</a>
+      <a href="/privacy-statement" style="display:flex;gap:6px"><span style="color:#3C4250">07</span>PRIVACY</a>
+      <a href="/contact" style="padding:9px 18px;border:1px solid rgba(255,255,255,0.24);color:#EDEEF0">CONTACT</a>
+    </nav>
+  </header>
+
+  <section style="position:relative;padding:clamp(48px,7vw,120px) 4vw clamp(40px,5vw,80px);background:linear-gradient(180deg,#0B2258 0%,#080D1C 70%,#06070A 100%);overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:0.45;background-image:linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);background-size:8.333vw 100%"></div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:end">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:#8FA6D8">
+          <a href="/">AXIOMA</a><span style="color:#4D8BFF">/</span><span style="color:#EDEEF0">06 FAQ</span>
+        </div>
+        <h1 style="margin:0;font-size:clamp(36px,5.4vw,84px);line-height:0.96;font-weight:600;font-stretch:108%;letter-spacing:-0.025em">Frequently<br><span style="font-weight:200;font-style:italic">asked</span></h1>
+      </div>
+      <p style="margin:0;max-width:48ch;font-size:clamp(15px,1.2vw,18px);line-height:1.7;color:#B7BDC7">Ten questions we answer most often, on scope, jurisdictions, industries, and how an engagement starts.</p>
+    </div>
+  </section>
+
+  <section style="padding:0 4vw clamp(56px,8vw,120px);border-top:1px solid rgba(255,255,255,0.12)">
+    <div style="display:grid;gap:1px;background:rgba(255,255,255,0.12);border-left:1px solid rgba(255,255,255,0.12);border-right:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12)">
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">01</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#EDEEF0">What services does AXIOMA offer?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">–</span>
+          </button>
+          <div data-if="f.isOpen" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">AXIOMA specializes in Risk Management, Compliance, Internal Audit, Assurance, and Fintech services. We deliver tailored solutions designed to strengthen governance, improve internal controls, manage risks effectively, and ensure compliance with local and international regulations.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Our multidisciplinary team works alongside boards, executive management, and compliance teams to design frameworks that are practical, scalable, and aligned with the organization’s strategy and regulatory obligations. Whether addressing complex regulatory requirements or enhancing internal audit capabilities, AXIOMA provides expert guidance and hands-on support throughout the process.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">In Risk Management, we help organizations identify, assess, and mitigate key risks that can impact operations, reputation, and financial stability. Our approach integrates risk management into day-to-day decision-making, ensuring that organizations can proactively manage threats and capitalize on opportunities.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">In the area of Compliance, AXIOMA provides end-to-end solutions that help organizations meet ever-evolving regulatory requirements. We conduct independent AML/CFT audits, develop customized compliance programs, and offer outsourced Money Laundering Compliance Officer (MLCO) services. Our team also delivers AML/CFT training to ensure that employees are aware of their compliance responsibilities and are equipped to fulfill them effectively.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Our Internal Audit and Assurance services focus on providing independent, objective assurance that internal controls are designed and operating effectively. We offer both full outsourcing and co-sourcing of the internal audit function, supporting organizations in achieving governance and control objectives. Our audits are risk-based and aligned with international standards, providing practical recommendations that add real value.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Through our FinTech Services, we assist organizations with implementing practical technology solutions that strengthen compliance, automate KYC/AML processes, improve data security, and support digital transformation. Our team combines regulatory, risk management, and technology expertise to help clients implement solutions such as digital onboarding, sanctions and PEP screening, biometric verification, transaction monitoring support, and data-driven compliance infrastructure in a secure, audit-ready, and operationally practical manner.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">AXIOMA operates in Aruba, Curaçao, Sint Maarten, and Suriname, combining deep local insight with international best practices. Each team member brings over 10 years of experience in their respective fields, ensuring that our clients benefit from seasoned expertise and a clear understanding of local regulatory frameworks.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Our philosophy is simple: we aim to be a long-term partner in strengthening your organization’s governance, risk management, and compliance functions. We are proactive, responsive, and committed to delivering measurable results.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">02</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">In which locations is AXIOMA active?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">AXIOMA operates in Aruba, Curaçao, Sint Maarten, and Suriname, providing services tailored to the unique regulatory landscapes and business environments of each jurisdiction. Our in-depth understanding of local laws, compliance requirements, and industry-specific regulations enables us to deliver practical, effective solutions that meet the distinct needs of organizations operating in these markets.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">We work closely with financial institutions, insurance companies, government bodies, and corporate clients to navigate complex regulatory frameworks, manage risks, and enhance governance structures. Our local presence and regional expertise allow us to offer hands-on support, ensuring that our clients are not only compliant but also positioned for sustainable growth in increasingly regulated and competitive environments.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">03</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">What industries does AXIOMA serve?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">AXIOMA serves a diverse range of industries, including financial services, insurance, government entities, and various corporate sectors. Our team has extensive experience working with both regulated and non-regulated industries, with a particular focus on sectors that operate under heightened compliance and regulatory scrutiny.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">We understand the complexities and challenges that different industries face in meeting governance, risk management, and compliance obligations. Whether supporting financial institutions with AML/CFT compliance, assisting insurance companies in strengthening internal controls, or advising government organizations on risk and regulatory frameworks, our approach is always tailored to the specific needs of each sector. This industry-specific expertise allows us to provide practical, actionable solutions that deliver measurable value.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">04</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">Why should we choose AXIOMA over other firms?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">AXIOMA distinguishes itself through the unique combination of deep local knowledge and the application of international best practices. Our team is composed of seasoned professionals, each with over a decade of experience in Risk Management, Compliance, Internal Audit, and Legal Advisory services. This extensive expertise allows us to offer practical, results-oriented solutions that are tailored to the specific needs of each client.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">We take pride in understanding the regulatory environments and business cultures of the jurisdictions we serve, while leveraging global frameworks and standards to ensure our clients remain competitive and compliant. Our focus is on building long-term partnerships founded on trust, transparency, and measurable value. At AXIOMA, we are committed to delivering sustainable solutions that strengthen governance, mitigate risks, and support our clients’ strategic objectives.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">05</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">Does AXIOMA offer outsourced Internal Audit services?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">Yes. AXIOMA offers both outsourcing and co-sourcing solutions for Internal Audit functions, designed to meet the unique needs of each organization. Whether your organization requires additional support to strengthen its existing internal audit team or seeks to fully outsource the internal audit function, we provide scalable, flexible, and cost-effective options.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Our services are tailored to align with your organization’s strategic objectives, risk appetite, and regulatory requirements. We deliver independent, objective assurance on the effectiveness of internal controls, risk management processes, and governance practices. AXIOMA’s team of experienced internal auditors works seamlessly with management and audit committees, ensuring high-quality execution, clear communication, and actionable recommendations. Our approach enhances internal audit capabilities while promoting transparency, efficiency, and continuous improvement.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">06</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">How does AXIOMA support organizations in meeting AML/CFT compliance?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">AXIOMA provides comprehensive Anti-Money Laundering (AML) and Countering the Financing of Terrorism (CFT) services designed to help organizations comply with increasingly complex regulatory requirements. Our services include independent AML/CFT audits, enterprise-wide risk assessments, and the development and enhancement of policies, procedures, and control frameworks tailored to the specific needs of your business and jurisdiction.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">In addition, we offer practical, interactive training sessions aimed at enhancing the knowledge and awareness of employees and management regarding their AML/CFT obligations. For organizations seeking additional expertise, AXIOMA also provides outsourced Money Laundering Compliance Officer (MLCO) services. Our MLCOs serve as independent compliance professionals, ensuring regulatory obligations are met, risk exposures are effectively managed, and reports are prepared for regulatory authorities. We offer a proactive, risk-based approach that strengthens your organization’s overall compliance posture.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">07</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">What makes AXIOMA’s approach to Risk Management unique?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">At AXIOMA, our approach to risk management is designed to integrate seamlessly into your organization’s overall strategy and day-to-day operations. We believe that effective risk management should not be a standalone process but rather an integral part of how decisions are made and objectives are achieved.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">We focus on developing and implementing practical, tailored risk management frameworks that enable organizations to identify, assess, monitor, and mitigate risks in a structured and proactive manner. Our methodology ensures alignment with your organization’s strategic goals, regulatory requirements, and defined risk appetite. By embedding risk management into your governance structure and operational processes, we help create a resilient organization that can anticipate potential challenges, capitalize on opportunities, and drive sustainable success.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">08</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">Can AXIOMA assist with regulatory compliance beyond AML/CFT?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">Yes. AXIOMA supports organizations with broader regulatory compliance, governance, risk management, audit readiness, and compliance technology beyond AML/CFT. Our work focuses on helping organizations translate regulatory, operational, and control requirements into practical frameworks, procedures, monitoring activities, and evidence-based reporting.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">We assist management teams with areas such as internal policy and procedure development, regulatory gap assessments, compliance reviews, internal control improvement, data governance, privacy-related control considerations, and preparation for audits, inspections, board reporting, and supervisory reviews.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">In addition, AXIOMA’s FinTech Services strengthen regulatory compliance through practical technology solutions, including KYC/CDD automation, sanctions and PEP screening, biometric verification, transaction monitoring support, governed data infrastructure, and audit-ready reporting. Our goal is to help organizations remain compliant, improve accountability, reduce operational and regulatory risk, and use technology in a controlled, secure, and practical manner.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">09</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">Does AXIOMA provide training for internal teams?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">Absolutely. AXIOMA offers a comprehensive range of training programs designed to build capacity and enhance professional competencies within organizations. We provide both public training sessions, open to participants from various sectors, as well as customized in-house workshops tailored to the specific needs and objectives of individual organizations.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Our training portfolio includes key areas such as Internal Auditing, Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT), Risk Management, Compliance, and Corporate Governance. Each session is designed to be practical, interactive, and hands-on, combining theoretical knowledge with real-world case studies and exercises. We aim to equip participants with the tools and insights needed to apply best practices in their daily roles, fostering a culture of compliance, accountability, and effective governance. Whether you are looking to upskill your team or meet regulatory training requirements, AXIOMA provides high-quality, results-oriented learning experiences.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+        <div style="background:#08090D">
+          <button type="button" data-on-click="f.onToggle" style="width:100%;background:transparent;border:0;cursor:pointer;color:#EDEEF0;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(22px,2.4vw,32px) clamp(18px,2.5vw,34px);font-family:Archivo,sans-serif">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4D8BFF">10</span>
+            <span style="font-size:clamp(17px,1.8vw,23px);line-height:1.3;font-weight:500;font-stretch:106%;letter-spacing:-0.012em;color:#C4C9D1">How can I get started with AXIOMA?</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#4D8BFF;text-align:right">+</span>
+          </button>
+          <div data-if="f.isOpen" hidden style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:0 clamp(18px,2.5vw,34px) clamp(30px,3vw,44px)">
+              <div></div>
+              <div style="display:grid;gap:20px;max-width:78ch">
+                <p style="margin:0;font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;font-weight:500;color:#E4E7EC">You can contact AXIOMA directly through our website or by emailing us at info@axioma-corp.com. We welcome inquiries from organizations seeking to strengthen their governance, risk management, compliance, internal audit, audit services, or fintech capabilities.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">Once we receive your inquiry, we will schedule an initial consultation to understand your organization’s needs, challenges, objectives, and regulatory environment. Based on this discussion, we will prepare a tailored proposal outlining the relevant scope of services, approach, timeline, deliverables, and expected outcomes.</p>
+                
+                  <p style="margin:0;font-size:15px;line-height:1.75;color:#8B93A0">At AXIOMA, we focus on building long-term, trusted partnerships. Our goal is to deliver practical, measurable, and sustainable solutions that strengthen your operations, manage risks effectively, support ongoing compliance, and, where relevant, help your organization adopt secure and audit-ready fintech solutions.</p>
+                
+              </div>
+            </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section style="position:relative;padding:clamp(72px,10vw,150px) 4vw;background:radial-gradient(100% 140% at 28% 100%, #16418F 0%, #0B2258 42%, #06070A 82%);overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:0.4;background-image:linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);background-size:8.333vw 100%"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px">
+      <h2 style="margin:0;max-width:24ch;font-size:clamp(30px,4.2vw,60px);line-height:1.04;font-weight:600;font-stretch:110%;letter-spacing:-0.025em">Still have a question? Put it to us directly.</h2>
+      <a href="mailto:info@axioma-corp.com" style="padding:20px 38px;background:#EDEEF0;color:#06070A;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;white-space:nowrap">CONTACT US →</a>
+    </div>
+  </section>
+
+  <whatsapp-chat phone="2977440399" name="AXIOMA" status="Typically replies within an hour" greeting="Hi there! How can we help you?"></whatsapp-chat>
+
+  <footer style="padding:clamp(40px,4vw,64px) 4vw;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <img src="/assets/site/img/axioma-wordmark.webp" alt="AXIOMA" style="display:block;width:clamp(130px,12vw,168px);height:auto;filter:invert(1)" loading="lazy" decoding="async">
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#5E646E">© 2022–2026 AXIOMA · ARUBA</div>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8B93A0">
+      <a href="/">HOME</a><a href="/about">ABOUT</a><a href="/solutions">SOLUTIONS</a><a href="/case-studies">CASE STUDIES</a><a href="/courses">COURSES</a><a href="/faq">FAQ</a><a href="/name">OUR NAME</a><a href="/press/">PRESS</a><a href="/privacy-statement">PRIVACY</a>
+    </nav>
+  </footer>
+</div>
+</Base>

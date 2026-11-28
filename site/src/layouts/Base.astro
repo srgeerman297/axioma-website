@@ -1,0 +1,90 @@
+---
+// Shared <head> and scripts for every main page. Page markup comes from src/pages/*.astro.
+import { SITE } from '../site.config.mjs';
+import '../styles/global.css';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  canonical?: string;
+  scripts?: string[];
+  pageScript?: string;
+  preloader?: boolean;
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+
+const { slug, title, description, canonical, scripts = [], pageScript, preloader = false, noindex = false, jsonLd = [] } = Astro.props;
+const url = canonical || new URL(slug === 'index' ? '/' : `/${slug}`, SITE.url).href;
+const ogImage = new URL(`/og/${slug}.png`, SITE.url).href;
+const ogAlt = `${title} | ${SITE.name}`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE.url}#organization`,
+  name: SITE.legalName,
+  alternateName: 'AXIOMA',
+  url: SITE.url,
+  logo: new URL('/assets/img/cropped-axioma-logo-only-270x270.webp', SITE.url).href,
+  image: new URL('/og/index.png', SITE.url).href,
+  email: SITE.email,
+  telephone: SITE.phone,
+  foundingDate: '2022',
+  address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.locality, addressCountry: 'AW' },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+  knowsAbout: SITE.services,
+  sameAs: SITE.sameAs,
+};
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  publisher: { '@id': `${SITE.url}#organization` },
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={url}>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/cropped-axioma-logo-only-270x270.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/assets/img/cropped-axioma-logo-only-270x270.webp">
+<meta name="theme-color" content="#06070A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:locale" content="en">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={ogAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="application/ld+json" set:html={JSON.stringify(org)} />
+<script type="application/ld+json" set:html={JSON.stringify(webPage)} />
+{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+{preloader && <script is:inline src="/assets/site/js/preloader.js"></script>}
+</head>
+<body>
+<slot />
+{scripts.map((src) => <script is:inline src={src} defer></script>)}
+{pageScript && <script is:inline src={pageScript} defer></script>}
+</body>
+</html>

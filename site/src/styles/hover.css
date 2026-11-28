@@ -1,0 +1,6 @@
+/* Hover states (were style-hover="..." in the design-tool pages). !important beats the inline styles. */
+.hv-ba11f08:hover { background:#0D1017 !important; }
+.hv-04c277f:hover { background:#111621 !important; }
+.hv-9490150:hover { background:#0C0E14 !important; }
+.hv-33dc051:hover { background:#131824 !important; }
+.hv-0632722:hover { background:#141C2E !important; }

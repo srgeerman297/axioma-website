@@ -1,0 +1,24 @@
+{
+  "name": "axioma-site",
+  "private": true,
+  "type": "module",
+  "description": "axioma-corp.com main pages as static HTML (Astro). Section folders stay in the repo root.",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev --port 8793",
+    "convert": "node tools/convert-bundles.mjs",
+    "compare": "node tools/compare-screens.mjs"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@resvg/resvg-js": "2.6.2",
+    "astro": "7.4.13",
+    "satori": "0.63.2"
+  },
+  "devDependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright-core": "1.65.1",
+    "pngjs": "^7.0.0"
+  }
+}

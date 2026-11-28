@@ -5,10 +5,17 @@ Static site on **Cloudflare Pages**. It is not WordPress: the old WordPress inst
 - Working branch: `feat/ai-compliance-masterclass`. Use conventional commits (`feat:`, `fix:`, `docs:` …). **Never push unless Stephen asks.**
 
 ## Structure
-- **Root `*.html`**: the main pages (home, about, compliance, risk-management, audit, fintech, courses, …).
-  - All of them except `map-jurisdictions.html` are **design-tool bundles**: the page HTML lives inside `<script type="__bundler/template">` as a JSON string with `</` written as `</`, and there is a gzip `__bundler/manifest`.
-  - **Do not edit these by hand.** Change them with a patch script that parses the JSON, checks that it re-encodes identically, edits it and re-encodes it. Copy the pattern in `scripts/patch-*.mjs`.
-  - Nav links inside the bundles use the old `Axioma X.dc.html` names, which `_redirects` maps to the real pages.
+- **Main pages** (home, about, name, compliance, risk-management, audit, fintech, solutions, case-studies, case-artificial-intelligence, courses, faq, contact, privacy-statement) are **static HTML built by Astro from `site/`**. Edit them there:
+  - `site/src/pages/<page>.astro`: the page markup. It was converted on 2026-11-28 from the live design-tool pages by `site/tools/convert-bundles.mjs`, and the look is unchanged. Edit these files directly; re-running the converter would overwrite hand edits.
+  - `site/src/layouts/Base.astro`: shared `<head>` (title, description, canonical, Open Graph/Twitter tags, JSON-LD for the organization and the page) and the script tags.
+  - `site/src/site.config.mjs`: company facts used in metadata and structured data, plus `bookingUrl` (see Booking below).
+  - `site/src/styles/`: `page-*.css` (the original per-page styles), `hover.css` (hover states), `global.css`.
+  - `site/public/assets/site/js/`: the effect scripts kept from the original pages (preloader on the homepage only, WhatsApp button, sensor cursor, HUD with the mobile menu, tilt, parallax), plus `page-index.js` (3D hero and card tilt), `page-contact.js` (the enquiry form) and `page-faq.js` (the accordion).
+  - `site/public/embed/coverage.html`: the coverage map shown in an iframe on the homepage.
+  - `site/src/pages/og/[slug].png.ts` + `site/src/og/card.mjs`: **Satori share images**, `/og/<page>.png` at 1200×630, generated at build time. The headline for each page is in the `CARDS` table. House rules are applied: typed AXIOMA wordmark, the services line set as tracked type between thin rules, and info@ directly under the website.
+  - New main page: add `site/src/pages/<name>.astro` (copy an existing one), a `CARDS` entry, a CSP line in `_headers` and a `sitemap.xml` entry.
+- **Root `*.html` design-tool bundles**: legacy. The build no longer serves them for the 14 main pages. Their content lives on in `site/`. Unpublished edits in later commits (the ACU case study, the Web3Forms contact form) were not carried over; port them into `site/` if Stephen wants them live. `map-jurisdictions.html` is still a plain root page.
+- `scripts/patch-preloader|footer|risk-intelligence|biometric-intelligence|nav|contact-form.mjs`: legacy. They edited the bundle pages before the conversion and are kept for reference (`tests/site-patches.test.mjs` still checks them), but they are no longer in the build.
 - **Section folders**: each is plain HTML with its own CSS.
   - `ai-compliance-masterclass-2026/`: masterclass.css/js.
   - `masterclass-admin/`: the back office.
@@ -36,15 +43,8 @@ Only what this script copies goes live.
 - **Without `BASE_REF`**: everything comes from the working tree.
 - **In both cases**:
   1. It copies these section folders: `ai-compliance-masterclass-2026 masterclass-admin press managed-finance risk-intelligence biometric-intelligence`.
-  2. It runs these build-time patches on `dist/`. All of them are idempotent and abort if the markup changes.
-     - `patch-preloader.mjs`: shows the animated preloader on the homepage only.
-     - `patch-footer.mjs`: adds the PRESS link to every footer.
-     - `patch-risk-intelligence.mjs`: adds card 07 and a link bar on risk-management, and a strip item on the homepage.
-     - `patch-biometric-intelligence.mjs`: adds card 06 and a link bar on fintech, and a strip item on the homepage.
-     - `patch-assets.mjs`: rewrites old WordPress image/PDF URLs to `/assets/img/*.webp` and `/assets/docs/`, loads three.js from `/assets/vendor/`, labels the leadership photos and hides decorative stock slots from screen readers. The build fails if a page references an old-host file that has no local copy: convert it into `assets/img/` (cwebp, sized to how it displays) first.
-     - `patch-nav.mjs`: removes the dead "08 LOGIN" nav link.
-     - `patch-contact-form.mjs`: makes the contact form post to `/api/contact`, adds the Service and Island fields, and offers a pre-filled email if sending fails.
-     - `patch-preloader.mjs` also swaps the GIF for the MP4, skips the preloader for reduced-motion users, and shortens its timings (0.9 s minimum, 4 s ceiling).
+  2. It runs `patch-assets.mjs` on the section pages: old WordPress image URLs become `/assets/img/*.webp`. The build fails if a page references an old-host file with no local copy; convert it into `assets/img/` (cwebp, sized to how it displays) first.
+  3. It builds `site/` with Astro and copies `site/dist/` over `dist/`, so the 14 main pages, `/og/` and `/embed/` come from Astro. On a fresh checkout it runs `npm ci` in `site/` first. The Astro build takes about 40 s, most of it the share images.
 - `patch-courses.mjs` and `patch-courses-venue.mjs` are **one-off source patches**: they rewrite `courses.html` in the repo and are not build steps.
 
 ## Deploy
@@ -59,6 +59,14 @@ Only what this script copies goes live.
   - Only Stephen decides whether they go live. To put a reviewed root page live, add it to `LIVE_OVERRIDES` rather than moving `BASE_REF`.
 
 - **Never request a new `/assets/` address on the live site before it has been deployed.** Before deploy, the old site answers with a copy of the homepage. Cloudflare then caches that answer under the `/assets/*` one-year `immutable` header, and the real file stays hidden until the cache is purged (this happened on 2026-11-28). Check new files on the preview or local server, and check the live site only after Stephen confirms the deploy. If a live asset is wrong, purge that URL in the Cloudflare dashboard (Caching → Configuration → Custom purge), or ship it under a new file name.
+
+## Booking
+- "Book a consultation" (homepage), "Request a scoping call" (risk, compliance, audit and FinTech pages) and the two booking buttons on Solutions carry `data-booking`. Their href is `booking('<old target>')` from `site/src/site.config.mjs`.
+- To switch them to Microsoft Bookings, set `bookingUrl` to the public Bookings page URL Stephen gives you. They then open it in a new tab. Rebuild, preview, and ask Stephen to deploy.
+
+## Checking the main pages
+- `cd site && node tools/compare-screens.mjs [old] [new]` takes full-page screenshots of every main page at desktop and phone width, with motion off, on the live site and on a local build (`axioma-website-wrangler` on :8792), and reports the share of pixels that differ. The output in `site/tools/compare-out/` is git-ignored. It uses the installed Google Chrome, headless.
+- `tests/astro-pages.test.mjs` checks the built pages: readable HTML, metadata, share images, no inline scripts, structured data, the FAQ and contact markup, and the booking fallbacks.
 
 ## Adding a new section
 Each new section needs all four of these:
