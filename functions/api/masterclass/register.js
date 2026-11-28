@@ -1,7 +1,7 @@
 // POST /api/masterclass/register — public registration intake.
 // Order of operations: same-origin → rate limit → anti-bot → validate →
 // idempotency/duplicate → persist (system of record) → email (best effort).
-import { EVENT, PRICING, quoteRate, withTax } from '../../../src/masterclass/config.js';
+import { EVENT, PRICING, REGISTRATION_OPEN, quoteRate, withTax } from '../../../src/masterclass/config.js';
 import { validateRegistration } from '../../../src/masterclass/validate.js';
 import {
   findActiveByEmail, findByIdempotencyKey, insertRegistration, newReference,
@@ -57,6 +57,9 @@ async function sendRegistrationEmails(env, db, rec) {
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
+  if (!REGISTRATION_OPEN) {
+    return json({ ok: false, closed: true, error: 'Registration has closed: the AI in Compliance masterclass took place on 19 November 2026. For an in-house session, email info@axioma-corp.com.' }, 410);
+  }
   const db = env.MASTERCLASS_DB;
   if (!db) return json({ ok: false, error: 'Registration is temporarily unavailable. Please email info@axioma-corp.com.' }, 503);
 

@@ -22,6 +22,10 @@ export const EVENT = Object.freeze({
   privacyNoticeVersion: 'AIC26-PN-2026-10-18',
 });
 
+// Public registration intake (POST /api/masterclass/register). Closed on 28 Nov 2026 at
+// Stephen's request: the event took place on 19 Nov 2026. The back office is unaffected.
+export const REGISTRATION_OPEN = false;
+
 export const PRICING = Object.freeze({
   currency: 'AWG',
   // Fees are per participant and EXCLUDE Aruba turnover taxes (BBO/BAZV/BAVP).

@@ -79,6 +79,7 @@ Links to the section from bundle pages are added by a build-time `patch-*.mjs`, 
 
 ## Masterclass back end ("AI in Compliance", held 19 Nov 2026)
 - **Venue**: The Meeting Room, Dakota Shopping Paradise, Avenida Milo Croes 51, Unit 16, Oranjestad. It is set in `config.js` (`venueLines`, `venueLabel`, `directionsUrl`). The optional `VENUE_LABEL` env var overrides it in confirmation emails.
+- **Status (2026-11-28)**: the event has been held. The public page shows it as held, with no form or prices. Public registration is **closed**: `REGISTRATION_OPEN = false` in `src/masterclass/config.js` makes `/api/masterclass/register` answer 410 before anything is read or stored. The back office and existing registrations are unchanged. Reopen registration only on Stephen's instruction.
 - **Prices**: AWG 275 early bird (first 15 paid seats, paid by 6 Nov), AWG 375 regular, plus 7% BBO/BAZV/BAVP. The server decides the rate when payment is recorded.
 - **D1 databases** (binding `MASTERCLASS_DB`): production `axioma-masterclass-2026` (`ab16c6c5-a628-477b-8b78-d7449f77101c`); preview `axioma-masterclass-2026-preview` (`639457bb-…`). Test sign-ups never mix with real ones.
 - **Test records**: names starting with `TEST` are flagged `is_test`. AIC26-9XRJ76 is a test registration.
