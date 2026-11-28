@@ -91,6 +91,11 @@ h1 { font-size: clamp(50px, 6.4vw, 104px); font-weight: 650; font-stretch: 112%;
 .price-strip .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; color: var(--blue); }
 .price-strip .amt { font-size: 28px; font-weight: 650; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.15; }
 .strip-note { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--dim); margin-top: 6px; }
+/* Shown after the event: replaces the price strip and registration buttons. */
+.event-held { margin-top: 22px; padding: 16px 18px; border-left: 2px solid var(--blue); background: rgba(77, 139, 255, .07); max-width: 60ch; }
+.event-held p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.event-held p + p { margin-top: 8px; }
+.event-held strong { color: var(--ink); font-weight: 600; }
 .price-strip .note { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--muted); }
 
 .hero-visual { position: relative; margin: 0; border-left: 1px solid var(--line); background: linear-gradient(180deg, rgba(77, 139, 255, .06), rgba(77, 139, 255, 0) 70%); display: grid; place-items: center; padding: 64px clamp(20px, 3vw, 48px) 40px; overflow: hidden; }
