@@ -112,3 +112,4 @@
 @media (prefers-reduced-motion: reduce) {
   .acad *, .acad *::before, .acad *::after { transition: none !important; }
 }
+.acad-body h3.acad-loc { margin-top: 16px; }

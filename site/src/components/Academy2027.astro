@@ -7,6 +7,7 @@ import '../styles/academy.css';
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const LOCATION = 'To be determined and shared';
 const TRACK = { ia: 'INTERNAL AUDIT ACADEMY', mc: 'SPECIALIST MASTERCLASS' };
 const awg = (n) => n.toLocaleString('en-US');
 const cap = (w) => w[0].toUpperCase() + w.slice(1);
@@ -39,7 +40,7 @@ const { showFees, sessionTime, package: pkg } = data;
   <dl class="acad-facts">
     <div><dt>SESSIONS</dt><dd>{courses.length} in 2027</dd></div>
     <div><dt>WHEN</dt><dd>Thu &amp; Fri · {sessionTime}</dd></div>
-    <div><dt>WHERE</dt><dd>Aruba · venue to be announced</dd></div>
+    <div><dt>LOCATION</dt><dd>{LOCATION}</dd></div>
     <div><dt>REGISTRATION</dt><dd>Opens soon · online, paid in advance</dd></div>
   </dl>
 
@@ -82,6 +83,8 @@ const { showFees, sessionTime, package: pkg } = data;
             <div>
               <h3>WHO SHOULD ATTEND</h3>
               <p>{c.audience}</p>
+              <h3 class="acad-loc">LOCATION</h3>
+              <p>{LOCATION}</p>
             </div>
           </div>
         </details>
