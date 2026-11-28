@@ -113,3 +113,10 @@
   .acad *, .acad *::before, .acad *::after { transition: none !important; }
 }
 .acad-body h3.acad-loc { margin-top: 16px; }
+.acad-terms { grid-column: 1 / -1; border-top: 1px solid var(--acad-line); border-bottom: 1px solid var(--acad-line); }
+.acad-terms summary { cursor: pointer; padding: 18px 4px; font-family: var(--acad-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acad-text); }
+.acad-terms summary:hover { color: var(--acad-blue-lite); }
+.acad-terms summary:focus-visible { outline: 2px solid var(--acad-blue-lite); outline-offset: 3px; }
+.acad-terms ol { margin: 0; padding: 0 4px 22px 22px; max-width: 90ch; font-size: 14px; line-height: 1.75; color: var(--acad-body); }
+.acad-terms li { margin-bottom: 6px; }
+.acad-terms li::marker { color: var(--acad-blue); }

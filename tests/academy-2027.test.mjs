@@ -56,7 +56,10 @@ test('/courses lists the approved-for-draft sessions in date order and hides the
 test('fees and the Academy package are shown excluding tax, with no payment button yet', () => {
   assert.match(html, /AWG 350<\/span>/);
   assert.match(html, /AWG 2,500 early bird · AWG 2,700 regular/);
-  assert.match(html, /exclude applicable taxes/);
+  assert.match(html, /exclude 7% BBO\/BAZV\/BAVP/);
+  assert.match(html, /id="academy-terms"/);
+  assert.match(html, /at least 3 business days before the session, quoting your registration reference\. Timely cancellations are refunded in full/);
+  assert.match(html, /cancelled by AXIOMA, fees paid for it will be refunded in full/);
   assert.doesNotMatch(html, /fees are provisional|proposed fee|provisional fee/i, 'the fees are final');
   assert.equal((html.match(/To be determined and shared/g) || []).length, shown.length + 1, 'location on the summary and on every session');
   assert.doesNotMatch(html, /REGISTER NOW|PAY NOW|checkout|\/api\/masterclass\/register/i);
