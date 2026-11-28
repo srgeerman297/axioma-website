@@ -64,6 +64,14 @@ Only what this script copies goes live.
 - "Book a consultation" (homepage), "Request a scoping call" (risk, compliance, audit and FinTech pages) and the two booking buttons on Solutions carry `data-booking`. Their href is `booking('<old target>')` from `site/src/site.config.mjs`.
 - To switch them to Microsoft Bookings, set `bookingUrl` to the public Bookings page URL Stephen gives you. They then open it in a new tab. Rebuild, preview, and ask Stephen to deploy.
 
+## Professional Academy 2027 (/courses)
+- Source: the programme brief v09 (28 Nov 2026, management draft) and `AXIOMA_2027_Website_Handoff.md`. The calendar is `site/src/components/Academy2027.astro`, fed by `site/src/data/academy-2027.json`; the track filter is `site/public/assets/site/js/page-courses.js`.
+- The JSON holds public fields only. Never add the internal marketing targets, the private 18 June reserve date or an IFRS course (MC-05 is retired).
+- Only records with `status: "draft"` are listed. MC-06 (crypto, joint delivery) is `pending_partner_approval` and stays hidden until Stephen confirms written partner approval.
+- `showFees` switches the fee columns and the Academy package price on or off. Fees are shown excluding tax; no tax-inclusive totals until the 2027 tax treatment is confirmed.
+- There is no registration or payment button yet: "Register your interest" goes to /contact. Online registration for 2027 (draft events, package entitlement, group discounts, deadlines) is not built; the masterclass back end handles one event only. Build it only once venue, trainer, capacity, tax and refund terms are approved.
+- `tests/academy-2027.test.mjs` checks the data (ids, weekdays, allowed months, no internal notes) and the built page.
+
 ## Checking the main pages
 - `cd site && node tools/compare-screens.mjs [old] [new]` takes full-page screenshots of every main page at desktop and phone width, with motion off, on the live site and on a local build (`axioma-website-wrangler` on :8792), and reports the share of pixels that differ. The output in `site/tools/compare-out/` is git-ignored. It uses the installed Google Chrome, headless.
 - `tests/astro-pages.test.mjs` checks the built pages: readable HTML, metadata, share images, no inline scripts, structured data, the FAQ and contact markup, and the booking fallbacks.

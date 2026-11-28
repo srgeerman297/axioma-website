@@ -1,0 +1,128 @@
+{
+  "_source": "AXIOMA Professional Academy 2027, programme brief version 09 (28 Nov 2026), management draft. Public fields only: internal marketing targets, commercial notes and the private reserve date are deliberately not stored here. MC-05 (IFRS) is retired and must not be added. Only records with status 'draft' are shown on /courses; 'pending_partner_approval' stays hidden until written partner approval.",
+  "showFees": true,
+  "sessionTime": "2:00 – 5:00 PM",
+  "package": { "earlyBird": 2500, "regular": 2700, "covers": "IA-01 to IA-08", "separately": 3160 },
+  "courses": [
+    {
+      "id": "IA-01", "slug": "2027-ia-01", "status": "draft", "track": "ia", "date": "2027-02-18", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing I: Introduction & Professional Standards",
+      "format": "Seminar", "earlyBird": 350, "regular": 395,
+      "description": "Build a clear understanding of the internal audit profession and its contribution to governance, risk management and control.",
+      "objectives": ["Explain the purpose and scope of internal auditing", "Distinguish assurance and advisory services and internal from external audit", "Understand independence, objectivity, ethics and the Three Lines Model", "Identify the role of the audit charter and Global Internal Audit Standards"],
+      "audience": "New internal auditors, accountants, risk and compliance professionals, students entering the profession"
+    },
+    {
+      "id": "MC-01", "slug": "2027-mc-01", "status": "draft", "track": "mc", "date": "2027-02-26", "weekday": "Fri",
+      "title": "When Technology Fails: Cybersecurity, Global Outages & Business Continuity",
+      "format": "Masterclass", "earlyBird": 375, "regular": 425,
+      "description": "Understand how cyber incidents and ordinary technology failures can interrupt business operations, and how management can prepare.",
+      "objectives": ["Distinguish malicious incidents from technology failures", "Identify critical cloud, payment and supplier dependencies", "Understand recovery priorities, backups and escalation", "Identify practical management oversight and preparedness measures"],
+      "audience": "Executives, business owners, IT managers, risk officers, compliance officers and auditors"
+    },
+    {
+      "id": "MC-02", "slug": "2027-mc-02", "status": "draft", "track": "mc", "date": "2027-03-04", "weekday": "Thu",
+      "title": "The Rise of AI Agents: Governance, Automation, Security & Internal Controls",
+      "format": "Masterclass with selected demonstrations", "earlyBird": 375, "regular": 425,
+      "description": "Explore autonomous AI tools and business automation while maintaining accountability, confidentiality and control.",
+      "objectives": ["Distinguish AI assistants from autonomous agents", "Identify suitable automation opportunities", "Assess access, data leakage, shadow AI and third-party risks", "Design approval, monitoring and human oversight safeguards"],
+      "audience": "Executives, IT, finance, risk, compliance and audit professionals"
+    },
+    {
+      "id": "IA-02", "slug": "2027-ia-02", "status": "draft", "track": "ia", "date": "2027-03-11", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing II: Risk Management & Internal Controls",
+      "format": "Workshop", "earlyBird": 350, "regular": 395,
+      "description": "Develop a practical understanding of how risks and controls are identified, assessed and documented.",
+      "objectives": ["Distinguish inherent and residual risk", "Apply core COSO control concepts", "Evaluate control design and operating effectiveness", "Build a risk and control matrix"],
+      "audience": "Junior auditors, risk officers, controllers and compliance professionals"
+    },
+    {
+      "id": "IA-03", "slug": "2027-ia-03", "status": "draft", "track": "ia", "date": "2027-04-08", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing III: Risk-Based Audit Planning",
+      "format": "Workshop", "earlyBird": 350, "regular": 395,
+      "description": "Translate organisational risk into a focused annual audit plan and a well-defined engagement.",
+      "objectives": ["Construct an audit universe", "Prioritise engagements using risk and resources", "Define engagement objectives, scope and criteria", "Develop a practical audit work programme"],
+      "audience": "Internal auditors, audit managers, risk professionals and assurance staff"
+    },
+    {
+      "id": "MC-03", "slug": "2027-mc-03", "status": "draft", "track": "mc", "date": "2027-04-16", "weekday": "Fri",
+      "title": "Auditing Organizational Resilience: Business Continuity & the New IIA Requirements",
+      "format": "Technical masterclass", "earlyBird": 395, "regular": 450,
+      "description": "Prepare for the IIA Organizational Resilience Topical Requirement, effective April 30, 2027, and understand how to assess resilience governance and controls.",
+      "objectives": ["Explain applicability to relevant assurance engagements", "Assess critical processes and business impact analysis", "Evaluate recovery objectives, continuity plans and testing", "Identify evidence and reporting considerations"],
+      "audience": "Internal auditors, risk managers, continuity coordinators, executives and IT managers"
+    },
+    {
+      "id": "IA-04", "slug": "2027-ia-04", "status": "draft", "track": "ia", "date": "2027-05-13", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing IV: Fieldwork, Sampling & Audit Testing",
+      "format": "Workshop", "earlyBird": 350, "regular": 395,
+      "description": "Learn to execute an audit work programme and obtain evidence that supports defensible conclusions.",
+      "objectives": ["Conduct interviews and walkthroughs", "Select risk-appropriate samples", "Perform control and substantive tests", "Evaluate exceptions and document reperformance"],
+      "audience": "Internal auditors, assurance staff and control testing professionals"
+    },
+    {
+      "id": "MC-04", "slug": "2027-mc-04", "status": "draft", "track": "mc", "date": "2027-05-21", "weekday": "Fri",
+      "title": "AML/CFT/CPF 2027: Emerging Risks & Regulatory Compliance",
+      "format": "Masterclass", "earlyBird": 395, "regular": 450,
+      "description": "Review practical regulatory compliance priorities for Aruba and the operational effectiveness of AML/CFT/CPF controls.",
+      "objectives": ["Assess business risk and customer due diligence arrangements", "Understand sanctions and proliferation financing considerations", "Evaluate transaction monitoring and reporting controls", "Identify evidence of compliance and ongoing monitoring"],
+      "audience": "MLCOs, MLROs, compliance officers, directors, legal and risk professionals"
+    },
+    {
+      "id": "IA-05", "slug": "2027-ia-05", "status": "draft", "track": "ia", "date": "2027-06-10", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing V: Evidence, Documentation & Working Papers",
+      "format": "Workshop", "earlyBird": 350, "regular": 395,
+      "description": "Create clear, traceable audit documentation that supports review and conclusions.",
+      "objectives": ["Assess relevance and reliability of evidence", "Document tests and exceptions", "Maintain cross-references and audit trails", "Apply supervisory review and confidentiality principles"],
+      "audience": "Internal auditors, assurance staff and audit supervisors"
+    },
+    {
+      "id": "IA-06", "slug": "2027-ia-06", "status": "draft", "track": "ia", "date": "2027-09-09", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing VI: Findings, Root Cause Analysis & Reporting",
+      "format": "Workshop", "earlyBird": 350, "regular": 395,
+      "description": "Convert evidence into clear, risk-based findings and actionable recommendations.",
+      "objectives": ["Distinguish findings from documentation gaps", "Describe criteria, condition, cause and effect", "Assess significance and root causes", "Write recommendations and communicate conclusions"],
+      "audience": "Internal auditors, audit managers, compliance reviewers and risk officers"
+    },
+    {
+      "id": "MC-06", "slug": "2027-mc-06", "status": "pending_partner_approval", "track": "mc", "date": "2027-09-23", "weekday": "Thu",
+      "title": "Cryptocurrency, Stablecoins & Virtual Asset Compliance",
+      "format": "Specialist masterclass", "earlyBird": 425, "regular": 475,
+      "description": "Understand virtual asset business models and their regulatory, operational and compliance implications.",
+      "objectives": ["Explain virtual assets, stablecoins and VASPs", "Understand FATF guidance and the Travel Rule", "Identify licensing and compliance questions by jurisdiction", "Assess governance, due diligence and monitoring considerations"],
+      "audience": "Compliance officers, financial professionals, legal advisers, FinTech leaders and risk managers"
+    },
+    {
+      "id": "IA-07", "slug": "2027-ia-07", "status": "draft", "track": "ia", "date": "2027-10-07", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing VII: Follow-Up, Governance & Quality Assurance",
+      "format": "Seminar", "earlyBird": 350, "regular": 395,
+      "description": "Understand how an internal audit function monitors corrective actions and maintains professional quality.",
+      "objectives": ["Monitor implementation of action plans", "Understand escalation and risk acceptance", "Explain quality assurance and improvement programmes", "Identify useful audit performance measures and board reporting"],
+      "audience": "Internal auditors, audit managers, chief audit executives and governance professionals"
+    },
+    {
+      "id": "MC-07", "slug": "2027-mc-07", "status": "draft", "track": "mc", "date": "2027-10-22", "weekday": "Fri",
+      "title": "Cyber Crisis Simulation: Is Your Organisation Prepared?",
+      "format": "Interactive simulation", "earlyBird": 395, "regular": 450,
+      "description": "Practise management decision-making during a technology disruption in a controlled tabletop exercise.",
+      "objectives": ["Recognise escalation triggers and roles", "Prioritise critical services during disruption", "Coordinate internal and external communications", "Identify recovery decisions and improvement actions"],
+      "audience": "Executives, IT leaders, risk managers, continuity coordinators and communications leads"
+    },
+    {
+      "id": "IA-08", "slug": "2027-ia-08", "status": "draft", "track": "ia", "date": "2027-11-04", "weekday": "Thu",
+      "title": "The Fundamentals of Internal Auditing VIII: Complete Internal Audit Simulation",
+      "format": "Workshop and final assessment", "earlyBird": 350, "regular": 395,
+      "description": "Consolidate the Academy learning through a scoped simulated engagement and review of participant conclusions.",
+      "objectives": ["Connect planning, risk assessment and testing", "Evaluate evidence and document exceptions", "Develop findings and recommendations", "Communicate conclusions and demonstrate learning"],
+      "audience": "Academy participants and auditors with equivalent foundational knowledge"
+    },
+    {
+      "id": "MC-08", "slug": "2027-mc-08", "status": "draft", "track": "mc", "date": "2027-11-19", "weekday": "Fri",
+      "title": "The AI-Powered Finance Department: Accounting Automation, Financial Controls & Business Performance",
+      "format": "Masterclass with selected demonstrations", "earlyBird": 375, "regular": 425,
+      "description": "Explore practical ways finance teams can use AI and automation to improve reporting, controls and business visibility.",
+      "objectives": ["Identify suitable accounting and reconciliation workflows", "Assess output reliability and approval controls", "Explore management reporting and dashboards", "Evaluate opportunities for revenue assurance and profitability insights"],
+      "audience": "CFOs, controllers, accountants, business owners and finance managers"
+    }
+  ]
+}

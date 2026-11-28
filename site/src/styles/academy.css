@@ -1,0 +1,114 @@
+/* AXIOMA Professional Academy 2027 calendar on /courses (component: src/components/Academy2027.astro). */
+.acad {
+  --acad-line: rgba(255, 255, 255, 0.12);
+  --acad-blue: #4D8BFF;
+  --acad-blue-lite: #78AFFF;
+  --acad-gold: #D8B25A;
+  --acad-text: #EDEEF0;
+  --acad-body: #B7BDC7;
+  --acad-muted: #8B93A0;
+  --acad-mono: 'JetBrains Mono', monospace;
+  padding: clamp(56px, 8vw, 130px) 4vw;
+  border-top: 1px solid var(--acad-line);
+  background: linear-gradient(180deg, #080D1C 0%, #06070A 38%);
+}
+.acad-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+.acad-kicker { font-family: var(--acad-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--acad-blue); margin-bottom: 18px; }
+.acad-title { margin: 0; max-width: 16ch; font-size: clamp(32px, 4.6vw, 66px); line-height: 0.98; font-weight: 600; font-stretch: 112%; letter-spacing: -0.025em; }
+.acad-intro { margin: 0; max-width: 58ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7; color: var(--acad-body); }
+
+.acad-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1px; margin: 0 0 clamp(28px, 3vw, 40px);
+  background: var(--acad-line); border: 1px solid var(--acad-line);
+}
+.acad-facts > div { background: #0A0C11; padding: 18px 22px; }
+.acad-facts dt { font-family: var(--acad-mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--acad-muted); margin-bottom: 8px; }
+.acad-facts dd { margin: 0; font-size: 16px; font-weight: 500; font-stretch: 104%; color: var(--acad-text); }
+
+.acad-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.acad-filter[hidden] { display: none !important; }
+.acad-filter button {
+  font: inherit; font-family: var(--acad-mono); font-size: 10.5px; letter-spacing: 0.16em;
+  padding: 11px 16px; color: var(--acad-body); background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.acad-filter button span { margin-left: 6px; color: var(--acad-muted); }
+.acad-filter button:hover { color: var(--acad-text); border-color: var(--acad-blue-lite); }
+.acad-filter button[aria-pressed="true"] { background: var(--acad-text); color: #06070A; border-color: var(--acad-text); }
+.acad-filter button[aria-pressed="true"] span { color: #3C4250; }
+.acad-filter button:focus-visible, .acad-item summary:focus-visible, .acad-btn:focus-visible { outline: 2px solid var(--acad-blue-lite); outline-offset: 3px; }
+.acad-count { margin: 0 0 0 auto; font-family: var(--acad-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--acad-muted); }
+
+.acad-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--acad-line); }
+.acad-item { border-bottom: 1px solid var(--acad-line); }
+.acad-item[hidden] { display: none !important; }
+.acad-item summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: 74px minmax(0, 1fr) auto 28px; gap: 22px; align-items: center;
+  padding: 22px 4px; transition: background-color 0.15s;
+}
+.acad-item summary::-webkit-details-marker { display: none; }
+.acad-item summary:hover { background: rgba(77, 139, 255, 0.06); }
+.acad-date { display: grid; justify-items: center; padding: 8px 0; border: 1px solid rgba(255, 255, 255, 0.16); font-family: var(--acad-mono); }
+.acad-wd, .acad-mon { font-size: 9.5px; letter-spacing: 0.2em; color: var(--acad-muted); }
+.acad-day { font-size: 26px; line-height: 1.15; color: var(--acad-text); font-weight: 500; }
+.acad-main { display: grid; gap: 7px; min-width: 0; }
+.acad-track { font-family: var(--acad-mono); font-size: 9.5px; letter-spacing: 0.2em; }
+.acad-track--ia { color: var(--acad-blue-lite); }
+.acad-track--mc { color: var(--acad-gold); }
+.acad-name { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.3; font-weight: 600; font-stretch: 104%; letter-spacing: -0.01em; color: var(--acad-text); }
+.acad-format { font-size: 13.5px; color: var(--acad-muted); }
+.acad-fee { display: flex; gap: 22px; font-size: 15px; font-weight: 500; color: var(--acad-text); white-space: nowrap; }
+.acad-fee small { display: block; margin-bottom: 4px; font-family: var(--acad-mono); font-size: 9px; letter-spacing: 0.18em; font-weight: 400; color: var(--acad-muted); }
+.acad-toggle { position: relative; width: 14px; height: 14px; justify-self: end; }
+.acad-toggle::before, .acad-toggle::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 1.5px; background: var(--acad-blue-lite); transition: transform 0.2s; }
+.acad-toggle::after { transform: rotate(90deg); }
+.acad-item details[open] .acad-toggle::after { transform: rotate(0deg); }
+.acad-body {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px clamp(24px, 3vw, 48px);
+  padding: 4px 4px 28px calc(74px + 22px + 4px);
+  font-size: 14.5px; line-height: 1.7; color: var(--acad-body);
+}
+.acad-body p { margin: 0; }
+.acad-desc { font-size: 15.5px; color: var(--acad-text); }
+.acad-body h3 { margin: 0 0 8px; font-family: var(--acad-mono); font-size: 9.5px; letter-spacing: 0.2em; font-weight: 400; color: var(--acad-muted); }
+.acad-body ul { margin: 0; padding-left: 18px; }
+.acad-body li::marker { color: var(--acad-blue); }
+
+.acad-foot {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(32px, 4vw, 56px);
+}
+.acad-package { padding: 24px 26px; border: 1px solid rgba(120, 175, 255, 0.35); border-left: 3px solid var(--acad-blue); background: rgba(77, 139, 255, 0.05); }
+.acad-package .acad-kicker { margin-bottom: 12px; }
+.acad-package-title { margin: 0 0 10px; font-size: 19px; font-weight: 600; font-stretch: 106%; color: var(--acad-text); }
+.acad-package-fee { margin: 0; font-size: 16px; color: var(--acad-text); }
+.acad-package-fee span { display: block; margin-top: 8px; font-size: 13.5px; color: var(--acad-muted); }
+.acad-notes { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.75; color: var(--acad-body); }
+.acad-notes li::marker { color: var(--acad-blue); }
+.acad-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; }
+.acad-btn { padding: 17px 32px; border: 1px solid rgba(255, 255, 255, 0.28); color: var(--acad-text); font-family: var(--acad-mono); font-size: 11px; letter-spacing: 0.16em; transition: background-color 0.15s, border-color 0.15s; }
+.acad-btn:hover { border-color: var(--acad-blue-lite); background: rgba(77, 139, 255, 0.1); }
+.acad-btn--solid { background: var(--acad-text); color: #06070A; border-color: var(--acad-text); }
+.acad-btn--solid:hover { background: #FFFFFF; }
+
+@media (max-width: 760px) {
+  .acad-item summary { grid-template-columns: 58px minmax(0, 1fr) 18px; gap: 14px; }
+  .acad-fee { grid-column: 2 / 3; grid-row: 2; gap: 18px; font-size: 14px; }
+  .acad-toggle { grid-column: 3; grid-row: 1; }
+  .acad-day { font-size: 21px; }
+  .acad-body { padding-left: 4px; }
+  .acad-count { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acad *, .acad *::before, .acad *::after { transition: none !important; }
+}

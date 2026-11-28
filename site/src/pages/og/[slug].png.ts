@@ -13,7 +13,7 @@ const CARDS: Record<string, { kicker: string; headline: string }> = {
   solutions: { kicker: 'Solutions', headline: 'Software partnerships that support compliance' },
   'case-studies': { kicker: 'Case studies', headline: 'How we scope, deliver and hand over' },
   'case-artificial-intelligence': { kicker: 'Case study', headline: 'Faster onboarding with AI-supported KYC' },
-  courses: { kicker: 'Courses & training', headline: 'Training in audit, AML/CFT, risk and governance' },
+  courses: { kicker: 'Professional Academy 2027', headline: 'Internal audit, risk, compliance and AI training in Aruba' },
   faq: { kicker: 'FAQ', headline: 'Answers on scope, fees, timelines and how we work' },
   contact: { kicker: 'Contact', headline: 'Book a scoping call or a 30-minute readiness assessment' },
   'understanding-global-trade-shifts-insights-for-arubas-economy': { kicker: 'In the news · March 2025', headline: "Global trade shifts and what they mean for Aruba's economy" },

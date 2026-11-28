@@ -1,0 +1,115 @@
+---
+// AXIOMA Professional Academy 2027 calendar on /courses. Data: src/data/academy-2027.json.
+// Only 'draft' records are listed: 'pending_partner_approval' (MC-06) stays hidden until written approval.
+// No registration or payment button yet: venue, trainer, capacity, tax and refund terms are still to be confirmed.
+import data from '../data/academy-2027.json';
+import '../styles/academy.css';
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const TRACK = { ia: 'INTERNAL AUDIT ACADEMY', mc: 'SPECIALIST MASTERCLASS' };
+const awg = (n) => n.toLocaleString('en-US');
+const cap = (w) => w[0].toUpperCase() + w.slice(1);
+
+const courses = data.courses
+  .filter((c) => c.status === 'draft')
+  .toSorted((a, b) => a.date.localeCompare(b.date))
+  .map((c) => {
+    const [, m, d] = c.date.split('-').map(Number);
+    return { ...c, day: String(d).padStart(2, '0'), month: MONTHS[m - 1] };
+  });
+const nIa = courses.filter((c) => c.track === 'ia').length;
+const nMc = courses.filter((c) => c.track === 'mc').length;
+const { showFees, sessionTime, package: pkg } = data;
+---
+<section id="academy-2027" class="acad" aria-labelledby="acad-title">
+  <div class="acad-head">
+    <div>
+      <div class="acad-kicker">01 / 2027 PROGRAMME · FEBRUARY – NOVEMBER</div>
+      <h2 id="acad-title" class="acad-title">AXIOMA Professional Academy 2027</h2>
+    </div>
+    <p class="acad-intro">
+      {cap(WORDS[nIa])} progressive Internal Audit Academy modules and {WORDS[nMc]} specialist masterclasses in Aruba.
+      Develop practical expertise in internal auditing, risk, compliance, resilience, AI and finance.
+      Sessions take place on Thursday and Friday afternoons from 2:00 PM to 5:00 PM. Registration opens soon;
+      advance online registration and payment will be required.
+    </p>
+  </div>
+
+  <dl class="acad-facts">
+    <div><dt>SESSIONS</dt><dd>{courses.length} in 2027</dd></div>
+    <div><dt>WHEN</dt><dd>Thu &amp; Fri · {sessionTime}</dd></div>
+    <div><dt>WHERE</dt><dd>Aruba · venue to be announced</dd></div>
+    <div><dt>REGISTRATION</dt><dd>Opens soon · online, paid in advance</dd></div>
+  </dl>
+
+  <div class="acad-filter" role="group" aria-label="Show courses by track" data-acad-filter hidden>
+    <button type="button" data-track="all" aria-pressed="true">ALL <span>{courses.length}</span></button>
+    <button type="button" data-track="ia" aria-pressed="false">INTERNAL AUDIT ACADEMY <span>{nIa}</span></button>
+    <button type="button" data-track="mc" aria-pressed="false">SPECIALIST MASTERCLASSES <span>{nMc}</span></button>
+    <p class="acad-count" aria-live="polite" data-acad-count></p>
+  </div>
+
+  <ol class="acad-list">
+    {courses.map((c) => (
+      <li class="acad-item" data-track={c.track} id={c.slug}>
+        <details>
+          <summary>
+            <time class="acad-date" datetime={`${c.date}T14:00-04:00`}>
+              <span class="acad-wd">{c.weekday.toUpperCase()}</span>
+              <span class="acad-day">{c.day}</span>
+              <span class="acad-mon">{c.month}</span>
+            </time>
+            <span class="acad-main">
+              <span class={`acad-track acad-track--${c.track}`}>{TRACK[c.track]} · {c.id}</span>
+              <span class="acad-name">{c.title}</span>
+              <span class="acad-format">{c.format} · {sessionTime}</span>
+            </span>
+            {showFees && (
+              <span class="acad-fee">
+                <span><small>EARLY BIRD</small>AWG {awg(c.earlyBird)}</span>
+                <span><small>REGULAR</small>AWG {awg(c.regular)}</span>
+              </span>
+            )}
+            <span class="acad-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="acad-body">
+            <p class="acad-desc">{c.description}</p>
+            <div>
+              <h3>LEARNING OBJECTIVES</h3>
+              <ul>{c.objectives.map((o) => <li>{o}</li>)}</ul>
+            </div>
+            <div>
+              <h3>WHO SHOULD ATTEND</h3>
+              <p>{c.audience}</p>
+            </div>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+
+  <div class="acad-foot">
+    <div class="acad-package">
+      <div class="acad-kicker">FULL INTERNAL AUDIT ACADEMY</div>
+      <p class="acad-package-title">All eight modules, {pkg.covers}</p>
+      {showFees ? (
+        <p class="acad-package-fee">AWG {awg(pkg.earlyBird)} early bird · AWG {awg(pkg.regular)} regular
+          <span>AWG {awg(pkg.separately)} when the eight modules are booked separately at the regular rate</span></p>
+      ) : (
+        <p class="acad-package-fee">Package rate on request</p>
+      )}
+    </div>
+    <ul class="acad-notes">
+      <li>Dates{showFees ? ' and fees' : ''} are provisional until the venue and trainers are confirmed.</li>
+      {showFees && <li>Fees are in AWG and exclude applicable taxes.</li>}
+      <li>Your seat is confirmed once payment is received. There are no walk-ins and no payment at the door.</li>
+      <li>Arrive from 1:50 PM. Each session includes a coffee break and closes with Q&amp;A.</li>
+      <li>Group rates for three or more colleagues on request.</li>
+    </ul>
+    <div class="acad-cta">
+      <a href="/contact" class="acad-btn acad-btn--solid">REGISTER YOUR INTEREST →</a>
+      <a href="/contact" class="acad-btn">ASK ABOUT GROUP RATES</a>
+    </div>
+  </div>
+</section>
