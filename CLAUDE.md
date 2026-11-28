@@ -58,6 +58,8 @@ Only what this script copies goes live.
   - the Web3Forms contact form switch (`d907d70`: contact.html)
   - Only Stephen decides whether they go live. To put a reviewed root page live, add it to `LIVE_OVERRIDES` rather than moving `BASE_REF`.
 
+- **Never request a new `/assets/` address on the live site before it has been deployed.** Before deploy, the old site answers with a copy of the homepage. Cloudflare then caches that answer under the `/assets/*` one-year `immutable` header, and the real file stays hidden until the cache is purged (this happened on 2026-11-28). Check new files on the preview or local server, and check the live site only after Stephen confirms the deploy. If a live asset is wrong, purge that URL in the Cloudflare dashboard (Caching → Configuration → Custom purge), or ship it under a new file name.
+
 ## Adding a new section
 Each new section needs all four of these:
 1. Its own folder, reusing the shared CSS/JS (mf.css/mf.js, masterclass.css).
