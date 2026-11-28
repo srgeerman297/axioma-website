@@ -23,10 +23,11 @@ if [[ -n "${BASE_REF:-}" ]]; then
   cp _headers dist/
   # Pages deliberately updated beyond the base commit (reviewed, intended for production).
   for f in ${LIVE_OVERRIDES:-courses.html}; do cp "$f" dist/; done
-  cp assets/axioma-wordmark.png assets/og-aic26.png dist/assets/
-  cp -R assets/press dist/assets/
+  cp assets/axioma-wordmark.png assets/og-aic26.png assets/preloader.mp4 dist/assets/
+  cp -R assets/press assets/img assets/docs assets/vendor dist/assets/
+  cp 404.html favicon.ico dist/
 else
-  cp -- *.html _headers _redirects robots.txt sitemap.xml dist/
+  cp -- *.html favicon.ico _headers _redirects robots.txt sitemap.xml dist/
   cp -R assets dist/
 fi
 
@@ -35,4 +36,7 @@ node scripts/patch-preloader.mjs dist
 node scripts/patch-footer.mjs dist
 node scripts/patch-risk-intelligence.mjs dist
 node scripts/patch-biometric-intelligence.mjs dist
+node scripts/patch-assets.mjs dist
+node scripts/patch-nav.mjs dist
+node scripts/patch-contact-form.mjs dist
 echo "dist/ ready${BASE_REF:+ (base $BASE_REF)}: $(find dist -type f | wc -l | tr -d ' ') files"
