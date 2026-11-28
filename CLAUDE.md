@@ -68,7 +68,7 @@ Only what this script copies goes live.
 - Source: the programme brief v09 (28 Nov 2026, management draft) and `AXIOMA_2027_Website_Handoff.md`. The calendar is `site/src/components/Academy2027.astro`, fed by `site/src/data/academy-2027.json`; the track filter is `site/public/assets/site/js/page-courses.js`.
 - The JSON holds public fields only. Never add the internal marketing targets, the private 18 June reserve date or an IFRS course (MC-05 is retired).
 - Only records with `status: "draft"` are listed. MC-06 (crypto, joint delivery) is `pending_partner_approval` and stays hidden until Stephen confirms written partner approval.
-- `showFees` switches the fee columns and the Academy package price on or off. Fees are shown excluding tax; no tax-inclusive totals until the 2027 tax treatment is confirmed.
+- Fees and the Academy package price are final (Stephen, 28 Nov 2026): never call them proposed or provisional on the page. `showFees` switches them on or off. Fees are shown excluding tax; no tax-inclusive totals until the 2027 tax treatment is confirmed.
 - There is no registration or payment button yet: "Register your interest" goes to /contact. Online registration for 2027 (draft events, package entitlement, group discounts, deadlines) is not built; the masterclass back end handles one event only. Build it only once venue, trainer, capacity, tax and refund terms are approved.
 - `tests/academy-2027.test.mjs` checks the data (ids, weekdays, allowed months, no internal notes) and the built page.
 

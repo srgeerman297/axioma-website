@@ -57,6 +57,7 @@ test('fees and the Academy package are shown excluding tax, with no payment butt
   assert.match(html, /AWG 350<\/span>/);
   assert.match(html, /AWG 2,500 early bird · AWG 2,700 regular/);
   assert.match(html, /exclude applicable taxes/);
+  assert.doesNotMatch(html, /fees are provisional|proposed fee|provisional fee/i, 'the fees are final');
   assert.equal((html.match(/To be determined and shared/g) || []).length, shown.length + 1, 'location on the summary and on every session');
   assert.doesNotMatch(html, /REGISTER NOW|PAY NOW|checkout|\/api\/masterclass\/register/i);
   assert.match(html, /src="\/assets\/site\/js\/page-courses\.js"/);
