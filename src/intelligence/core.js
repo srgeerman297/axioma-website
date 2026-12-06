@@ -16,6 +16,9 @@ export const INTELLIGENCE = Object.freeze({
 
 const LIMITS = Object.freeze({ name: 80, organisation: 160, job: 120, email: 200 });
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Names: letters (any language), spaces, hyphens and apostrophes only. No digits, dots, slashes,
+// colons or @, so the field cannot carry a link or a message.
+const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} '’-]*$/u;
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
 /** Returns { ok: true, data } or { ok: false, error } with a short message for the visitor. */
@@ -31,6 +34,9 @@ export function validateSignup(body) {
   };
   data.email_norm = data.email.toLowerCase();
   if (!data.first_name) return { ok: false, error: 'Add your first name.' };
+  if (!NAME_RE.test(data.first_name) || (data.last_name && !NAME_RE.test(data.last_name))) {
+    return { ok: false, error: 'Use letters only in your name.' };
+  }
   if (!EMAIL_RE.test(data.email)) return { ok: false, error: 'Enter a valid email address.' };
   if (body.consent !== true && body.consent !== '1' && body.consent !== 'on') {
     return { ok: false, error: 'Tick the box to confirm you would like to receive AXIOMA Intelligence.' };
@@ -88,10 +94,11 @@ ${inner}
 <p style="margin:28px 0 0;font-size:13px;color:#5E646E">AXIOMA<br><a href="https://www.axioma-corp.com/" style="color:#1E4FD8">www.axioma-corp.com</a><br><a href="mailto:info@axioma-corp.com" style="color:#1E4FD8">info@axioma-corp.com</a></p></div>`;
 const button = (href, label) => `<p style="margin:24px 0"><a href="${esc(href)}" style="display:inline-block;background:#1E4FD8;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:13px 22px">${esc(label)}</a></p>`;
 
-/** Double opt-in email: the subscription only starts after the link is opened and confirmed. */
-export function confirmEmail(s, confirmUrl) {
+/** Double opt-in email: the subscription only starts after the link is opened and confirmed.
+ *  It goes to an address nobody has verified yet, so it carries nothing the visitor typed. */
+export function confirmEmail(confirmUrl) {
   const subject = 'Please confirm your subscription to AXIOMA Intelligence';
-  const text = `Dear ${s.first_name},
+  const text = `Hello,
 
 Thank you for signing up for AXIOMA Intelligence, our free monthly briefing on regulatory and financial-crime developments in Aruba, Curaçao, Sint Maarten, Bonaire and Suriname.
 
@@ -103,7 +110,7 @@ If you did not sign up, you can ignore this email. You will not be added to the 
 AXIOMA
 www.axioma-corp.com
 info@axioma-corp.com`;
-  const html = wrap(`<p>Dear ${esc(s.first_name)},</p>
+  const html = wrap(`<p>Hello,</p>
 <p>Thank you for signing up for <strong>AXIOMA Intelligence</strong>, our free monthly briefing on regulatory and financial-crime developments in Aruba, Curaçao, Sint Maarten, Bonaire and Suriname.</p>
 <p>Please confirm your subscription within ${INTELLIGENCE.confirmDays} days:</p>
 ${button(confirmUrl, 'Confirm my subscription')}

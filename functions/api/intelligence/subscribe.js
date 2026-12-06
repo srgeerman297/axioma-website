@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
     // Tell only the invite holder; a stranger typing the address learns nothing.
     return json({ ok: true, state: byInvite ? 'already' : 'check_email' });
   }
-  if (!byInvite && existing?.status === 'pending' && existing.confirm_sent_at
+  if (!byInvite && existing?.confirm_sent_at
       && Date.now() - Date.parse(existing.confirm_sent_at) < INTELLIGENCE.resendAfterSec * 1000) {
     return json({ ok: true, state: 'check_email' });
   }
@@ -71,7 +71,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, state: 'subscribed' });
   }
 
-  const status = await sendMail(env, { to: subscriber.email, ...confirmEmail(subscriber, confirmUrl(site, confirmToken)) });
+  const status = await sendMail(env, { to: subscriber.email, ...confirmEmail(confirmUrl(site, confirmToken)) });
   if (status !== 'sent') {
     console.error('[intelligence] confirmation email:', status);
     return json({ ok: false, error: 'We could not send the confirmation email. Please try again later or email info@axioma-corp.com.' }, 502);

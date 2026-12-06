@@ -47,7 +47,16 @@ export async function upsertSignup(db, d, { source, active }) {
   };
   const cols = Object.keys(fields);
   const action = active ? 'intelligence_subscribed_by_invitation' : 'intelligence_signup_pending';
-  if (existing) {
+  if (existing && !active) {
+    // Unverified: someone typed this address. Change nothing about the existing record (status,
+    // consent, unsubscribe date); only attach a new confirmation link. The address owner decides.
+    await db.batch([
+      db.prepare(`UPDATE intelligence_subscribers SET confirm_token_hash = ?2, confirm_expires_at = ?3,
+        confirm_sent_at = NULL, last_updated = ?4 WHERE subscriber_id = ?1`)
+        .bind(id, fields.confirm_token_hash, fields.confirm_expires_at, now),
+      audit(db, id, 'public', 'intelligence_confirm_link_requested', { status: existing.status }),
+    ]);
+  } else if (existing) {
     await db.batch([
       db.prepare(`UPDATE intelligence_subscribers SET ${cols.map((c, i) => `${c} = ?${i + 2}`).join(', ')} WHERE subscriber_id = ?1`)
         .bind(id, ...cols.map((c) => fields[c])),
@@ -67,6 +76,19 @@ export async function upsertSignup(db, d, { source, active }) {
 
 export async function markConfirmSent(db, id) {
   await db.prepare('UPDATE intelligence_subscribers SET confirm_sent_at = ?2 WHERE subscriber_id = ?1').bind(id, nowIso()).run();
+}
+
+/** The address owner confirmed: (re)start the subscription with a fresh consent record. */
+export async function confirmSubscription(db, s) {
+  const now = nowIso();
+  await db.batch([
+    db.prepare(`UPDATE intelligence_subscribers SET status = 'subscribed', confirmed_at = ?2, consent_at = ?2,
+      consent_text = ?3, privacy_notice_version = ?4, unsubscribed_at = NULL, confirm_expires_at = NULL,
+      last_updated = ?2 WHERE subscriber_id = ?1`)
+      .bind(s.subscriber_id, now, INTELLIGENCE.consentText, INTELLIGENCE.privacyNoticeVersion),
+    audit(db, s.subscriber_id, 'public', 'intelligence_confirmed', { previous_status: s.status }),
+  ]);
+  return { ...s, status: 'subscribed' };
 }
 
 export async function setStatus(db, s, status, action) {

@@ -79,6 +79,42 @@ test('validation needs a first name, a valid email and the consent tick', () => 
   assert.equal(validateSignup(form({ email: 'nope' })).ok, false);
   assert.equal(validateSignup(form({ consent: false })).ok, false);
   assert.equal(validateSignup(form({ first_name: 'TEST Ana' })).data.is_test, 1);
+  assert.equal(validateSignup(form({ first_name: "Zoë-Ann O'Neil" })).ok, true);
+  for (const bad of ['Visit cheap.example', 'http://x', 'a@b', 'Win 1000', 'x/y']) {
+    assert.equal(validateSignup(form({ first_name: bad })).ok, false, bad);
+  }
+});
+
+test('a stranger typing an unsubscribed address cannot undo the opt-out; only the owner confirming can', async () => {
+  const db = d1(); const m = mailer();
+  try {
+    await subscribe.onRequestPost({ request: req('/api/intelligence/subscribe', form()), env: envFor(db) });
+    await confirm.onRequestPost({ request: req('/api/intelligence/confirm', { t: tokenFrom(m.sent[0], 't') }), env: envFor(db) });
+    await unsubscribe.onRequestPost({ request: new Request(`${ORIGIN}/api/intelligence/unsubscribe?u=${tokenFrom(m.sent[1], 'u')}`, { method: 'POST' }), env: envFor(db) });
+    db.sql.prepare("UPDATE intelligence_subscribers SET confirm_sent_at = '2020-01-01T00:00:00Z'").run();
+    const before = db.sql.prepare('SELECT * FROM intelligence_subscribers').get();
+
+    await subscribe.onRequestPost({ request: req('/api/intelligence/subscribe', form({ first_name: 'Someone' })), env: envFor(db) });
+    let row = db.sql.prepare('SELECT * FROM intelligence_subscribers').get();
+    assert.equal(row.status, 'unsubscribed');
+    assert.equal(row.unsubscribed_at, before.unsubscribed_at);
+    assert.equal(row.first_name, 'Maria');
+    assert.equal(row.consent_at, before.consent_at);
+
+    const again = await subscribe.onRequestPost({ request: req('/api/intelligence/subscribe', form()), env: envFor(db) });
+    assert.equal((await again.json()).state, 'check_email');
+    assert.equal(m.sent.length, 3, 'resend cooldown applies to unsubscribed rows too');
+
+    const ok = await confirm.onRequestPost({ request: req('/api/intelligence/confirm', { t: tokenFrom(m.sent[2], 't') }), env: envFor(db) });
+    assert.equal((await ok.json()).state, 'subscribed');
+    row = db.sql.prepare('SELECT * FROM intelligence_subscribers').get();
+    assert.equal(row.status, 'subscribed');
+    assert.equal(row.unsubscribed_at, null);
+    assert.notEqual(row.consent_at, before.consent_at, 'fresh consent record at confirmation');
+
+    const old = await confirm.onRequestPost({ request: req('/api/intelligence/confirm', { t: tokenFrom(m.sent[0], 't') }), env: envFor(db) });
+    assert.equal(old.status, 404, 'old links stop working');
+  } finally { m.restore(); }
 });
 
 test('invitation tokens round-trip, hide the address and reject tampering, other keys and expiry', async () => {
@@ -93,9 +129,9 @@ test('invitation tokens round-trip, hide the address and reject tampering, other
 });
 
 test('emails carry the right link, the unsubscribe link and the AXIOMA contact lines in order', () => {
-  const c = confirmEmail({ first_name: 'Ana <b>' }, 'https://axioma-corp.com/intelligence/confirm/?t=abc');
+  const c = confirmEmail('https://axioma-corp.com/intelligence/confirm/?t=abc');
   assert.match(c.html, /intelligence\/confirm\/\?t=abc/);
-  assert.ok(!c.html.includes('<b>'));
+  assert.match(c.text, /^Hello,/, 'the unverified email carries nothing the visitor typed');
   const w = welcomeEmail({ first_name: 'Ana' }, 'https://axioma-corp.com/intelligence/unsubscribe/?u=xyz');
   assert.match(w.text, /11 January 2027/);
   assert.match(w.html, /unsubscribe\/\?u=xyz/);
