@@ -1,0 +1,49 @@
+/* AXIOMA Intelligence sign-up: one screen, built for links from social posts and ads.
+   Extends masterclass.css (tokens, form, buttons) and mf.css. */
+.intel-main {
+  min-height: calc(100svh - 150px);
+  display: grid; grid-template-columns: minmax(0, 6fr) minmax(320px, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center;
+  padding: clamp(32px, 6vw, 88px) var(--gutter);
+  background: radial-gradient(110% 90% at 0% 0%, var(--blue-deep) 0%, rgba(14, 30, 74, 0) 60%), var(--bg);
+}
+.intel-text h1 { font-size: clamp(42px, 6vw, 96px); font-weight: 650; font-stretch: 108%; letter-spacing: -.03em; line-height: .98; max-width: 12ch; }
+.intel-text .sub { font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); max-width: 46ch; margin-top: 22px; }
+.intel-points { list-style: none; margin-top: 28px; display: grid; gap: 10px; }
+.intel-points li { display: flex; gap: 14px; align-items: baseline; font-size: 16px; }
+.intel-points li::before { content: ""; flex: none; width: 18px; height: 1px; background: var(--blue); transform: translateY(-4px); }
+
+.intel-card {
+  border: 1px solid var(--line-2); padding: clamp(24px, 3vw, 40px);
+  background: linear-gradient(165deg, rgba(77, 139, 255, .12), rgba(77, 139, 255, 0) 55%), var(--surface);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9);
+}
+.intel-card h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 20px; }
+.intel-card .btn-submit { margin-top: 8px; }
+.intel-note { margin-top: 12px; font-size: 13px; color: var(--dim); text-align: center; }
+.intel-invite { border-left: 3px solid var(--blue); background: rgba(77, 139, 255, .08); padding: 12px 16px; margin-bottom: 18px; font-size: 15px; }
+#intel-done { border: 0; background: none; padding: 0; }
+#intel-done:focus { outline: none; }
+#intel-done h3 { font-size: clamp(24px, 2.4vw, 32px); margin: 6px 0 10px; }
+
+.intel-foot { display: flex; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; line-height: 1.8; color: var(--dim); }
+.intel-foot a { text-decoration: underline; text-underline-offset: 3px; }
+.intel-foot a:hover { color: var(--ink); }
+
+/* Confirm / unsubscribe pages */
+.intel-action { min-height: 62vh; }
+.intel-action h1 { font-size: clamp(36px, 5vw, 72px); max-width: 18ch; }
+.intel-action .form-errors { margin-top: 24px; max-width: 640px; }
+.intel-action .ctas { margin-top: 32px; }
+
+@media (max-width: 860px) {
+  .intel-main { grid-template-columns: 1fr; min-height: 0; }
+  .intel-points { margin-top: 20px; }
+}
+@media (max-width: 560px) {
+  .intel-main { padding-top: 24px; gap: 24px; }
+  .intel-text h1 { font-size: 40px; }
+  .intel-text .sub { font-size: 16px; margin-top: 14px; }
+  .intel-points { display: none; }
+  .intel-card { padding: 20px; }
+  .intel-card h2 { display: none; }
+}

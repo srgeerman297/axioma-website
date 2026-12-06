@@ -57,6 +57,7 @@
     <label class="sub inline" style="margin:0" for="incTest"><input id="incTest" type="checkbox" style="min-height:0">INCLUDE TEST</label>
     <button type="submit">SEARCH</button>
     <button type="button" id="export">EXPORT CSV</button>
+    <button type="button" id="intelExport" title="People who confirmed their AXIOMA Intelligence subscription">NEWSLETTER SUBSCRIBERS CSV</button>
     <button type="button" id="lock">LOCK</button>
   </form>
   <p id="msg" role="status" aria-live="polite"></p>
@@ -210,6 +211,13 @@
   });
   $('#filters').addEventListener('submit', (e) => { e.preventDefault(); refresh().catch((err) => say(err.message, 'e')); });
   $('#export').addEventListener('click', () => exportCsv().catch((err) => say(err.message, 'e')));
+  async function exportIntel() {
+    const res = await api('intelligence/export.csv?status=subscribed');
+    const blob = await res.blob();
+    const a = el('a', { href: URL.createObjectURL(blob), download: (res.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'axioma-intelligence.csv' });
+    document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  }
+  $('#intelExport').addEventListener('click', () => exportIntel().catch((err) => say(err.message, 'e')));
   $('#lock').addEventListener('click', lock);
   $('#event').addEventListener('change', () => refresh().catch((err) => say(err.message, 'e')));
   if (token) loadEvents().then(() => refresh()).then(() => { $('#login').hidden = true; $('#app').hidden = false; }).catch(() => lock());

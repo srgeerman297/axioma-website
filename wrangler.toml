@@ -19,6 +19,7 @@ migrations_dir = "migrations"
 
 # Secrets (set with `wrangler pages secret put`, never committed):
 #   ADMIN_TOKEN, RATE_LIMIT_SALT, GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET
+#   NEWSLETTER_SECRET (optional: enables personal AXIOMA Intelligence invitation links)
 
 # Preview deployments use their own database so test sign-ups never mix with real ones.
 # (Pages does not inherit vars/bindings into env blocks, so they are repeated here.)

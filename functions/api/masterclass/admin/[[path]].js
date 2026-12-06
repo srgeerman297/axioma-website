@@ -14,6 +14,8 @@
 //   POST registrations/:id/send-shufti-followup
 //   POST registrations/:id/resend-ack
 //   DELETE registrations/:id          (TEST records only)
+//   GET  intelligence/summary         (AXIOMA Intelligence subscribers by status)
+//   GET  intelligence/export.csv?status=subscribed&include_test=1
 import { EVENT, PRICING, REG_STATUSES, settleRate, withTax } from '../../../../src/masterclass/config.js';
 import {
   ACADEMY, OFFERS, findOfferByCode, isAcademyCode, settleRate as settleAcademyRate,
@@ -26,6 +28,8 @@ import {
 import {
   paidConfirmation, registrantAcknowledgment, sendMail, shuftiFollowUp,
 } from '../../../../src/masterclass/email.js';
+import { listSubscribers, subscriberSummary } from '../../../../src/intelligence/store.js';
+import { unsubscribeUrl } from '../../../../src/intelligence/core.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -75,6 +79,11 @@ const CSV_COLUMNS = [
   'payment_received_at', 'amount_received', 'shufti_opt_in', 'marketing_opt_in', 'consent_timestamp',
   'privacy_notice_version', 'source_campaign', 'ack_email_status', 'confirmation_sent_at', 'is_test',
   'notes', 'last_updated',
+];
+
+const INTEL_COLUMNS = [
+  'subscriber_id', 'status', 'first_name', 'last_name', 'email', 'organisation', 'job_title', 'source',
+  'consent_at', 'confirmed_at', 'unsubscribed_at', 'privacy_notice_version', 'consent_text', 'unsubscribe_url', 'is_test',
 ];
 
 function csvCell(v) {
@@ -223,6 +232,23 @@ export async function onRequest(ctx) {
       headers: {
         'content-type': 'text/csv; charset=utf-8',
         'content-disposition': `attachment; filename="${eventCode.toLowerCase()}-registrations-${new Date().toISOString().slice(0, 10)}.csv"`,
+        'cache-control': 'no-store', 'x-robots-tag': 'noindex',
+      },
+    });
+  }
+  if (request.method === 'GET' && path[0] === 'intelligence' && path[1] === 'summary') {
+    return json({ ok: true, ...(await subscriberSummary(db, includeTest)) });
+  }
+  if (request.method === 'GET' && path[0] === 'intelligence' && path[1] === 'export.csv') {
+    const status = url.searchParams.get('status') ?? 'subscribed';
+    if (!['', 'subscribed', 'pending', 'unsubscribed'].includes(status)) return fail('Unknown status.');
+    const rows = (await listSubscribers(db, { status, includeTest }))
+      .map((r) => ({ ...r, unsubscribe_url: unsubscribeUrl(url.origin, r.unsubscribe_token) }));
+    const csv = [INTEL_COLUMNS.join(','), ...rows.map((r) => INTEL_COLUMNS.map((c) => csvCell(r[c])).join(','))].join('\r\n');
+    return new Response(`\uFEFF${csv}`, {
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': `attachment; filename="axioma-intelligence-${status || 'all'}-${new Date().toISOString().slice(0, 10)}.csv"`,
         'cache-control': 'no-store', 'x-robots-tag': 'noindex',
       },
     });
